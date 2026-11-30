@@ -808,7 +808,7 @@
   <div id="inquiry-modal"
     class="modal-overlay fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-[#0B0F19] border border-cyan-500/40 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
-      <button onclick="closeModal('inquiry-modal')"
+      <button type="button" aria-label="Close modal" onclick="closeModal('inquiry-modal')"
         class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
         <i class="fas fa-xmark"></i>
       </button>
@@ -827,7 +827,7 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Capability / Interest</label>
-          <select
+          <select name="Service"
             class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500">
             <option>Digital Branding & Marketing Strategy</option>
             <option>Brand Identity & Logo Design</option>
@@ -839,12 +839,11 @@
             <option>Systems Integration & Databases</option>
             <option>DevOps, Cloud & Managed IT</option>
             <option>Cybersecurity & Audits</option>
-            <!-- <option>Co-Working Space Lease</option> -->
           </select>
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Project Requirements</label>
-          <textarea rows="3" required placeholder="Tell us about your goals and challenges..."
+          <textarea name="Requirements" rows="3" required placeholder="Tell us about your goals and challenges..."
             class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500"></textarea>
         </div>
         <button type="submit"

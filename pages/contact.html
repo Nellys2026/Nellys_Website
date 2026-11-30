@@ -210,7 +210,7 @@
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-300 mb-1">Area of Interest</label>
-                  <select id="contact-service" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-500">
+                  <select name="Service" id="contact-service" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-500">
                     <option>Both Strengths: Digital Branding + IT</option>
                     <option>Digital Branding & Marketing (10 Services)</option>
                     <option>IT & Business Solutions (10 Services)</option>
@@ -226,7 +226,7 @@
 
               <div>
                 <label class="block text-xs font-semibold text-slate-300 mb-1">Message / Requirements *</label>
-                <textarea id="contact-message" rows="4" required placeholder="Tell us about your business goals and technology needs..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"></textarea>
+                <textarea name="Requirements" id="contact-message" rows="4" required placeholder="Tell us about your business goals and technology needs..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"></textarea>
               </div>
 
               <div id="contact-feedback" class="hidden p-4 rounded-xl text-xs font-semibold"></div>
@@ -292,7 +292,6 @@
           <h4 class="text-xs font-bold text-white uppercase tracking-wider">Our Standards</h4>
           <div class="p-3 bg-slate-900 rounded-xl border border-slate-800 text-[11px] space-y-2">
             <p class="text-cyan-400 font-bold"><i class="fas fa-check-circle mr-1"></i> Six Promises We Live By</p>
-          <div class="flex gap-4 mt-2 sm:mt-0"><a href="privacy.html" class="hover:text-cyan-400">Privacy Policy</a><a href="terms.html" class="hover:text-cyan-400">Terms of Service</a></div>
             <p class="text-emerald-400 font-bold"><i class="fas fa-shield-halved mr-1"></i> Security by Default</p>
             <p class="text-indigo-400 font-bold"><i class="fas fa-bolt mr-1"></i> Simple. Honest. Perfection.</p>
           </div>
@@ -309,11 +308,12 @@
   <!-- MODAL: GENERAL INQUIRY -->
   <div id="inquiry-modal" class="modal-overlay fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-[#0B0F19] border border-cyan-500/40 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
-      <button onclick="closeModal('inquiry-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
+      <button type="button" aria-label="Close modal" onclick="closeModal('inquiry-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
         <i class="fas fa-xmark"></i>
       </button>
       <h3 class="text-2xl font-bold text-white mb-1">Submit Inquiry</h3>
       <p class="text-xs text-slate-400 mb-6">Nellys Tech Pvt. Ltd. &bull; Kowdiar, Thiruvananthapuram</p>
+        <div class="flex gap-6"><a href="privacy.html" class="hover:text-cyan-400">Privacy Policy</a><a href="terms.html" class="hover:text-cyan-400">Terms of Service</a></div>
       
       <form data-form-name="General Inquiry" class="space-y-4 text-sm">
         <div>
@@ -326,7 +326,7 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Project Details</label>
-          <textarea rows="3" required placeholder="Describe your goals..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500"></textarea>
+          <textarea name="Requirements" rows="3" required placeholder="Describe your goals..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500"></textarea>
         </div>
         <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold py-3 rounded-xl shadow-lg">
           Send Inquiry &rarr;

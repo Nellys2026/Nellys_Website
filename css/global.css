@@ -428,6 +428,14 @@ footer strong { color: #FFFFFF !important; }
   color: #0284C7 !important; /* Deep Cyan/Sky */
 }
 
+[data-theme="light"] .text-cyan-200 {
+  color: #0369A1 !important;
+}
+
+[data-theme="light"] #cta-section {
+  background: var(--bg-surface) !important;
+}
+
 [data-theme="light"] .text-indigo-400,
 [data-theme="light"] .text-indigo-300 {
   color: #4338CA !important; /* Deep Indigo */

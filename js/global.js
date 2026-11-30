@@ -134,7 +134,7 @@ function setActiveNavLink() {
     if (target === page || (page === '' && target === 'index.html')) {
       link.classList.add('text-cyan-400', 'font-bold');
       link.classList.remove('text-slate-300');
-    } else if (target !== 'login.html') {
+    } else {
       link.classList.remove('text-cyan-400', 'font-bold');
       link.classList.add('text-slate-300');
     }
@@ -230,8 +230,7 @@ function initContactForm() {
       const body = encodeURIComponent(lines.join('\n') || 'Hello Nellys Tech team,');
       window.location.href = `mailto:contact@nellystech.in?subject=${subject}&body=${body}`;
 
-      showToast(`Opening your email client to send ${formName} to contact@nellystech.in.`, 'info');
-      form.reset();
+      showToast(`Opening your email client for contact@nellystech.in. If no mail app opens, email us directly at contact@nellystech.in.`, 'info');
       const modal = form.closest('.modal-overlay');
       if (modal) closeModal(modal.id);
     });
