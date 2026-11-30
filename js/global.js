@@ -13,6 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroCarousel();
   initLetterReveal();
   initScrollReveal();
+  initCopyToClipboard();
+  initBackToTop();
 });
 
 /* ── THEME ───────────────────────────────────────────────── */
@@ -142,9 +144,19 @@ function setActiveNavLink() {
 
 /* ── MODALS ──────────────────────────────────────────────── */
 function initModals() {
-  window.openModal = modalId => {
+  window.openModal = (modalId, serviceName) => {
     const m = document.getElementById(modalId);
     if (!m) return;
+    if (serviceName) {
+      const sel = m.querySelector('select[name="Service"]');
+      if (sel) {
+        const match = Array.from(sel.options).find(opt =>
+          opt.text.toLowerCase().includes(serviceName.toLowerCase()) ||
+          opt.value.toLowerCase().includes(serviceName.toLowerCase())
+        );
+        if (match) sel.value = match.value;
+      }
+    }
     m.classList.remove('hidden');
     m.classList.add('flex');
     document.body.style.overflow = 'hidden';
@@ -371,11 +383,8 @@ function initLetterReveal() {
   ];
 
   const targetHeadings = candidateHeadings.filter(el => {
-    if (el.classList.contains('letter-reveal') || el.classList.contains('hero-heading') || el.hasAttribute('data-letter-reveal')) return true;
-    if (el.closest('#hero') && el.tagName === 'H1') return true;
-    if (el.closest('main > section:first-of-type') && el.tagName === 'H1') return true;
-    const txt = (el.textContent || '').trim().toLowerCase();
-    return targetPhrases.some(phrase => txt.includes(phrase));
+    // Keep letter-by-letter animation strictly for explicitly opted-in limited text (e.g. hero display title)
+    return el.hasAttribute('data-letter-reveal') || (el.closest('#hero') && el.tagName === 'H1');
   });
 
   if (!targetHeadings.length) return;
@@ -445,19 +454,13 @@ function initLetterReveal() {
       return;
     }
 
-    // Bidirectional scroll observer for each heading
+    // Reveal once when intersecting (no repetitive re-splitting/resetting on scroll)
     if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
+      const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             heading.classList.add('char-revealed');
-          } else {
-            const rect = entry.boundingClientRect;
-            const vh = window.innerHeight || document.documentElement.clientHeight;
-            // Only reset if completely offscreen (scrolled past top or below bottom)
-            if (rect.bottom < 10 || rect.top > vh - 10) {
-              heading.classList.remove('char-revealed');
-            }
+            obs.unobserve(heading);
           }
         });
       }, {
@@ -633,4 +636,41 @@ function initScrollReveal() {
   }
 
   checkInitialViewport();
+}
+
+/* ── ONE-CLICK COPY TO CLIPBOARD ─────────────────────────── */
+function initCopyToClipboard() {
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-copy]');
+    if (!btn || !navigator.clipboard) return;
+    const val = btn.dataset.copy;
+    if (!val) return;
+    navigator.clipboard.writeText(val).then(() => {
+      const icon = btn.querySelector('i');
+      if (icon) {
+        const orig = icon.className;
+        icon.className = 'fas fa-check text-emerald-400';
+        setTimeout(() => { icon.className = orig; }, 1800);
+      }
+      showToast(`Copied to clipboard: ${val}`, 'success');
+    }).catch(() => {});
+  });
+}
+
+/* ── FLOATING BACK-TO-TOP PILL ───────────────────────────── */
+function initBackToTop() {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'back-to-top';
+  btn.className = 'back-to-top-btn';
+  btn.setAttribute('aria-label', 'Back to top');
+  btn.innerHTML = '<i class="fas fa-arrow-up text-xs"></i>';
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.body.appendChild(btn);
+
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('is-visible', window.scrollY > 500);
+  }, { passive: true });
 }
