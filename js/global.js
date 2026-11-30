@@ -77,6 +77,8 @@ function initMobileMenu() {
     if (!drawer) return;
     drawer.classList.remove('translate-x-full');
     drawer.classList.add('translate-x-0');
+    drawer.setAttribute('aria-hidden', 'false');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
     backdrop.classList.add('active');
     document.body.classList.add('drawer-open');
   }
@@ -85,6 +87,8 @@ function initMobileMenu() {
     if (!drawer) return;
     drawer.classList.add('translate-x-full');
     drawer.classList.remove('translate-x-0');
+    drawer.setAttribute('aria-hidden', 'true');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     backdrop.classList.remove('active');
     document.body.classList.remove('drawer-open');
   }
@@ -171,12 +175,23 @@ function initModals() {
   };
 
   document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
     overlay.addEventListener('click', e => {
       if (e.target === overlay) {
         overlay.classList.add('hidden');
         overlay.classList.remove('flex');
         document.body.style.overflow = '';
       }
+    });
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.modal-overlay.flex').forEach(m => {
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      document.body.style.overflow = '';
     });
   });
 }
@@ -194,6 +209,12 @@ function initFilters() {
       const cat = btn.dataset.filter;
       items.forEach(item => {
         item.style.display = (cat === 'all' || item.dataset.category === cat) ? '' : 'none';
+      });
+      ['branding', 'tech'].forEach(sectionId => {
+        const sec = document.getElementById(sectionId);
+        if (!sec) return;
+        const visibleCount = Array.from(sec.querySelectorAll('.filter-item')).filter(el => el.style.display !== 'none').length;
+        sec.style.display = visibleCount ? '' : 'none';
       });
     });
   });
@@ -231,6 +252,8 @@ function showToast(message, type = 'info') {
   if (!container) {
     container = document.createElement('div');
     container.id = 'toast-container';
+    container.setAttribute('aria-live', 'polite');
+    container.setAttribute('role', 'status');
     container.className = 'fixed bottom-5 right-5 z-[9999] flex flex-col gap-2 max-w-sm';
     document.body.appendChild(container);
   }
@@ -414,6 +437,7 @@ function initLetterReveal() {
           } else {
             const wordSpan = document.createElement('span');
             wordSpan.className = 'split-word';
+            wordSpan.setAttribute('aria-hidden', 'true');
             for (let i = 0; i < token.length; i++) {
               const charSpan = document.createElement('span');
               charSpan.className = 'split-char';
