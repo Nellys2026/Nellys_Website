@@ -19,3 +19,8 @@ scratch/
 test_*.png
 *.screenshot.png
 
+
+.env
+.env.*
+*.pem
+*.key

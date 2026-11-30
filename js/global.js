@@ -228,7 +228,12 @@ function showToast(message, type = 'info') {
 
   const toast = document.createElement('div');
   toast.className = `${colors[type] || colors.info} text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium transition-all duration-300 translate-y-4 opacity-0`;
-  toast.innerHTML = `<i class="fas ${icons[type] || icons.info} text-lg"></i><span>${message}</span>`;
+  const iconEl = document.createElement('i');
+  iconEl.className = `fas ${icons[type] || icons.info} text-lg`;
+  const textEl = document.createElement('span');
+  textEl.textContent = message;
+  toast.appendChild(iconEl);
+  toast.appendChild(textEl);
   container.appendChild(toast);
 
   requestAnimationFrame(() => {
