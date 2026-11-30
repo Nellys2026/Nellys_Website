@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initCopyToClipboard();
   initBackToTop();
+  initHeroPillarSwitcher();
 });
 
 /* ── THEME ───────────────────────────────────────────────── */
@@ -698,4 +699,27 @@ function initBackToTop() {
   window.addEventListener('scroll', () => {
     btn.classList.toggle('is-visible', window.scrollY > 500);
   }, { passive: true });
+}
+
+/* ── HERO CAPABILITY PILLAR SWITCHER ─────────────────────── */
+function initHeroPillarSwitcher() {
+  const tabs = document.querySelectorAll('[data-hero-pillar]');
+  const panels = document.querySelectorAll('[data-hero-panel]');
+  if (!tabs.length) return;
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.heroPillar;
+      tabs.forEach(t => {
+        const active = t === tab;
+        t.setAttribute('aria-selected', String(active));
+        t.classList.toggle('bg-cyan-500/20', active);
+        t.classList.toggle('text-cyan-300', active);
+        t.classList.toggle('border-cyan-500/40', active);
+        t.classList.toggle('text-slate-300', !active);
+        t.classList.toggle('border-slate-700', !active);
+      });
+      panels.forEach(p => p.classList.toggle('hidden', p.dataset.heroPanel !== target));
+    });
+  });
 }
