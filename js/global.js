@@ -9,11 +9,12 @@ document.addEventListener('DOMContentLoaded', () => {
   setActiveNavLink();
   initModals();
   initFilters();
-  initCoworkingCalculator();
   initContactForm();
   initHeroCarousel();
   initLetterReveal();
   initScrollReveal();
+  initCopyToClipboard();
+  initBackToTop();
 });
 
 /* ── THEME ───────────────────────────────────────────────── */
@@ -76,6 +77,8 @@ function initMobileMenu() {
     if (!drawer) return;
     drawer.classList.remove('translate-x-full');
     drawer.classList.add('translate-x-0');
+    drawer.setAttribute('aria-hidden', 'false');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
     backdrop.classList.add('active');
     document.body.classList.add('drawer-open');
   }
@@ -84,6 +87,8 @@ function initMobileMenu() {
     if (!drawer) return;
     drawer.classList.add('translate-x-full');
     drawer.classList.remove('translate-x-0');
+    drawer.setAttribute('aria-hidden', 'true');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     backdrop.classList.remove('active');
     document.body.classList.remove('drawer-open');
   }
@@ -134,7 +139,7 @@ function setActiveNavLink() {
     if (target === page || (page === '' && target === 'index.html')) {
       link.classList.add('text-cyan-400', 'font-bold');
       link.classList.remove('text-slate-300');
-    } else if (target !== 'login.html') {
+    } else {
       link.classList.remove('text-cyan-400', 'font-bold');
       link.classList.add('text-slate-300');
     }
@@ -143,9 +148,19 @@ function setActiveNavLink() {
 
 /* ── MODALS ──────────────────────────────────────────────── */
 function initModals() {
-  window.openModal = modalId => {
+  window.openModal = (modalId, serviceName) => {
     const m = document.getElementById(modalId);
     if (!m) return;
+    if (serviceName) {
+      const sel = m.querySelector('select[name="Service"]');
+      if (sel) {
+        const match = Array.from(sel.options).find(opt =>
+          opt.text.toLowerCase().includes(serviceName.toLowerCase()) ||
+          opt.value.toLowerCase().includes(serviceName.toLowerCase())
+        );
+        if (match) sel.value = match.value;
+      }
+    }
     m.classList.remove('hidden');
     m.classList.add('flex');
     document.body.style.overflow = 'hidden';
@@ -160,12 +175,23 @@ function initModals() {
   };
 
   document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
     overlay.addEventListener('click', e => {
       if (e.target === overlay) {
         overlay.classList.add('hidden');
         overlay.classList.remove('flex');
         document.body.style.overflow = '';
       }
+    });
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll('.modal-overlay.flex').forEach(m => {
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      document.body.style.overflow = '';
     });
   });
 }
@@ -184,40 +210,37 @@ function initFilters() {
       items.forEach(item => {
         item.style.display = (cat === 'all' || item.dataset.category === cat) ? '' : 'none';
       });
+      ['branding', 'tech'].forEach(sectionId => {
+        const sec = document.getElementById(sectionId);
+        if (!sec) return;
+        const visibleCount = Array.from(sec.querySelectorAll('.filter-item')).filter(el => el.style.display !== 'none').length;
+        sec.style.display = visibleCount ? '' : 'none';
+      });
     });
   });
-}
-
-/* ── CO-WORKING CALCULATOR ───────────────────────────────── */
-function initCoworkingCalculator() {
-  const deskType   = document.getElementById('calc-desk-type');
-  const deskCount  = document.getElementById('calc-desk-count');
-  const duration   = document.getElementById('calc-duration');
-  const totalEl    = document.getElementById('calc-total-price');
-  if (!deskType || !deskCount || !duration || !totalEl) return;
-
-  const rates = { hot_desk: 150, dedicated_desk: 280, private_cabin: 500, server_rack: 450 };
-
-  function calc() {
-    const count    = parseInt(deskCount.value) || 1;
-    const months   = parseInt(duration.value)  || 1;
-    const base     = rates[deskType.value]     || 200;
-    const discount = months >= 12 ? 0.80 : months >= 6 ? 0.90 : 1.0;
-    totalEl.textContent = `$${Math.round(count * base * months * discount).toLocaleString()} USD`;
-  }
-
-  [deskType, deskCount, duration].forEach(el => el.addEventListener('change', calc));
-  deskCount.addEventListener('input', calc);
-  calc();
 }
 
 /* ── CONTACT FORM ────────────────────────────────────────── */
 function initContactForm() {
   document.querySelectorAll('form').forEach(form => {
+    if (form.dataset.apiHandled === 'true') return;
     form.addEventListener('submit', e => {
       e.preventDefault();
-      showToast(`Thank you! Your ${form.dataset.formName || 'Inquiry'} was received. We'll be in touch shortly.`, 'success');
-      form.reset();
+      const formName = form.dataset.formName || 'Website Inquiry';
+      const lines = [];
+      form.querySelectorAll('input, select, textarea').forEach(el => {
+        if (el.type === 'submit' || el.type === 'button' || el.type === 'file') return;
+        const val = (el.value || '').trim();
+        if (!val) return;
+        const label = el.name || el.id || el.placeholder || 'Field';
+        lines.push(`${label}: ${val}`);
+      });
+
+      const subject = encodeURIComponent(`[Nellys Tech] ${formName}`);
+      const body = encodeURIComponent(lines.join('\n') || 'Hello Nellys Tech team,');
+      window.location.href = `mailto:contact@nellystech.in?subject=${subject}&body=${body}`;
+
+      showToast(`Opening your email client for contact@nellystech.in. If no mail app opens, email us directly at contact@nellystech.in.`, 'info');
       const modal = form.closest('.modal-overlay');
       if (modal) closeModal(modal.id);
     });
@@ -230,6 +253,8 @@ function showToast(message, type = 'info') {
   if (!container) {
     container = document.createElement('div');
     container.id = 'toast-container';
+    container.setAttribute('aria-live', 'polite');
+    container.setAttribute('role', 'status');
     container.className = 'fixed bottom-5 right-5 z-[9999] flex flex-col gap-2 max-w-sm';
     document.body.appendChild(container);
   }
@@ -239,7 +264,12 @@ function showToast(message, type = 'info') {
 
   const toast = document.createElement('div');
   toast.className = `${colors[type] || colors.info} text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium transition-all duration-300 translate-y-4 opacity-0`;
-  toast.innerHTML = `<i class="fas ${icons[type] || icons.info} text-lg"></i><span>${message}</span>`;
+  const iconEl = document.createElement('i');
+  iconEl.className = `fas ${icons[type] || icons.info} text-lg`;
+  const textEl = document.createElement('span');
+  textEl.textContent = message;
+  toast.appendChild(iconEl);
+  toast.appendChild(textEl);
   container.appendChild(toast);
 
   requestAnimationFrame(() => {
@@ -377,11 +407,8 @@ function initLetterReveal() {
   ];
 
   const targetHeadings = candidateHeadings.filter(el => {
-    if (el.classList.contains('letter-reveal') || el.classList.contains('hero-heading') || el.hasAttribute('data-letter-reveal')) return true;
-    if (el.closest('#hero') && el.tagName === 'H1') return true;
-    if (el.closest('main > section:first-of-type') && el.tagName === 'H1') return true;
-    const txt = (el.textContent || '').trim().toLowerCase();
-    return targetPhrases.some(phrase => txt.includes(phrase));
+    // Keep letter-by-letter animation strictly for explicitly opted-in limited text (e.g. hero display title)
+    return el.hasAttribute('data-letter-reveal') || (el.closest('#hero') && el.tagName === 'H1');
   });
 
   if (!targetHeadings.length) return;
@@ -411,6 +438,7 @@ function initLetterReveal() {
           } else {
             const wordSpan = document.createElement('span');
             wordSpan.className = 'split-word';
+            wordSpan.setAttribute('aria-hidden', 'true');
             for (let i = 0; i < token.length; i++) {
               const charSpan = document.createElement('span');
               charSpan.className = 'split-char';
@@ -451,19 +479,13 @@ function initLetterReveal() {
       return;
     }
 
-    // Bidirectional scroll observer for each heading
+    // Reveal once when intersecting (no repetitive re-splitting/resetting on scroll)
     if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
+      const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             heading.classList.add('char-revealed');
-          } else {
-            const rect = entry.boundingClientRect;
-            const vh = window.innerHeight || document.documentElement.clientHeight;
-            // Only reset if completely offscreen (scrolled past top or below bottom)
-            if (rect.bottom < 10 || rect.top > vh - 10) {
-              heading.classList.remove('char-revealed');
-            }
+            obs.unobserve(heading);
           }
         });
       }, {
@@ -639,4 +661,41 @@ function initScrollReveal() {
   }
 
   checkInitialViewport();
+}
+
+/* ── ONE-CLICK COPY TO CLIPBOARD ─────────────────────────── */
+function initCopyToClipboard() {
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-copy]');
+    if (!btn || !navigator.clipboard) return;
+    const val = btn.dataset.copy;
+    if (!val) return;
+    navigator.clipboard.writeText(val).then(() => {
+      const icon = btn.querySelector('i');
+      if (icon) {
+        const orig = icon.className;
+        icon.className = 'fas fa-check text-emerald-400';
+        setTimeout(() => { icon.className = orig; }, 1800);
+      }
+      showToast(`Copied to clipboard: ${val}`, 'success');
+    }).catch(() => {});
+  });
+}
+
+/* ── FLOATING BACK-TO-TOP PILL ───────────────────────────── */
+function initBackToTop() {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'back-to-top';
+  btn.className = 'back-to-top-btn';
+  btn.setAttribute('aria-label', 'Back to top');
+  btn.innerHTML = '<i class="fas fa-arrow-up text-xs"></i>';
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.body.appendChild(btn);
+
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('is-visible', window.scrollY > 500);
+  }, { passive: true });
 }

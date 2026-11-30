@@ -2,23 +2,27 @@
 <html lang="en" class="scroll-smooth" data-theme="dark">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Services & Solutions - Nellys Tech (20 Capabilities)</title>
   <meta name="description" content="Explore Nellys Tech's 20 connected capabilities across Digital Branding (Executive Visibility) and 360° IT & Business Solutions. One partner, every possibility.">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <!-- Tailwind CSS -->
   <script src="../tailwind.cdn.js"></script>
-  <script>
-    if (!window.tailwind) {
-      document.write('<script src="https://cdn.tailwindcss.com"><\/script>');
-    }
-  </script>
   <!-- FontAwesome CDN -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="../css/global.css">
+  <link rel="canonical" href="https://nellystech.in/pages/services.html">
+  <meta property="og:site_name" content="Nellys Tech Pvt. Ltd.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Services & Solutions - Nellys Tech (20 Capabilities)">
+  <meta property="og:description" content="Explore Nellys Tech's 20 connected capabilities across Digital Branding (Executive Visibility) and 360° IT & Business Solutions. One partner, every possibility.">
+  <meta property="og:url" content="https://nellystech.in/pages/services.html">
+  <meta name="twitter:card" content="summary">
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- TOP ANNOUNCEMENT BAR -->
   <div class="top-announcement-bar border-b text-xs py-2 px-4">
@@ -51,31 +55,27 @@
         <a href="../index.html" class="nav-link hover:text-white transition-colors">Home</a>
         <a href="about.html" class="nav-link hover:text-white transition-colors">About Us</a>
         <a href="services.html" class="nav-link hover:text-white transition-colors">Services</a>
-        <!-- <a href="portfolio.html" class="nav-link hover:text-white transition-colors">Portfolio</a> -->
-        <a href="leadership.html" class="nav-link hover:text-white transition-colors">Leadership</a>
-        <!-- <a href="coworking.html" class="nav-link hover:text-white transition-colors">Co-Working</a> -->
-        <a href="associates.html" class="nav-link hover:text-white transition-colors">Partners</a>
+        <a href="leadership.html" class="nav-link hover:text-white transition-colors">Our Team</a>
         <a href="careers.html" class="nav-link hover:text-white transition-colors">Careers</a>
         <a href="contact.html" class="nav-link hover:text-white transition-colors">Contact</a>
-        <a href="login.html" class="px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 font-bold border border-cyan-500/30 hover:bg-cyan-500/20 transition-colors">Dashboard</a>
       </nav>
 
       <!-- RIGHT ACTIONS -->
       <div class="hidden sm:flex items-center gap-3 shrink-0">
-        <button class="theme-toggle-btn w-9 h-9 rounded-lg bg-slate-800/80 border border-slate-700/80 flex items-center justify-center transition-all hover:scale-105" title="Toggle Theme">
+        <button class="theme-toggle-btn w-9 h-9 rounded-lg bg-slate-800/80 border border-slate-700/80 flex items-center justify-center transition-all hover:scale-105" type="button" aria-label="Toggle Theme" title="Toggle Theme">
           <i class="fas fa-sun text-amber-400 text-sm"></i>
         </button>
-        <button onclick="openModal('inquiry-modal')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow-md shadow-cyan-500/20 transition-all transform hover:-translate-y-0.5 whitespace-nowrap">
+        <button type="button" onclick="openModal('inquiry-modal')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow-md shadow-cyan-500/20 transition-all transform hover:-translate-y-0.5 whitespace-nowrap">
           Inquire Now
         </button>
       </div>
 
       <!-- MOBILE MENU BUTTON -->
       <div class="flex xl:hidden items-center gap-2">
-        <button class="theme-toggle-btn w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center" title="Toggle Theme">
+        <button class="theme-toggle-btn w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center" type="button" aria-label="Toggle Theme" title="Toggle Theme">
           <i class="fas fa-sun text-amber-400 text-xs"></i>
         </button>
-        <button id="mobile-menu-btn" class="p-2 text-slate-300 hover:text-white focus:outline-none">
+        <button type="button" id="mobile-menu-btn" aria-label="Open navigation menu" class="p-2 text-slate-300 hover:text-white focus:outline-none">
           <i class="fas fa-bars text-xl"></i>
         </button>
       </div>
@@ -90,7 +90,7 @@
           <img src="../nellys-logo.svg" alt="Nellys Tech" class="h-7 w-auto">
           <span class="font-extrabold text-white text-lg">Nellys <span class="text-cyan-400">Tech</span></span>
         </div>
-        <button id="close-drawer-btn" class="text-slate-400 hover:text-white text-xl">
+        <button type="button" id="close-drawer-btn" aria-label="Close navigation menu" class="text-slate-400 hover:text-white text-xl">
           <i class="fas fa-xmark"></i>
         </button>
       </div>
@@ -98,18 +98,14 @@
         <a href="../index.html" class="hover:text-cyan-400 py-1 transition-colors">Home</a>
         <a href="about.html" class="hover:text-cyan-400 py-1 transition-colors">About Us</a>
         <a href="services.html" class="hover:text-cyan-400 py-1 transition-colors">Services</a>
-        <!-- <a href="portfolio.html" class="hover:text-cyan-400 py-1 transition-colors">Portfolio</a> -->
-        <a href="leadership.html" class="hover:text-cyan-400 py-1 transition-colors">Leadership</a>
-        <!-- <a href="coworking.html" class="hover:text-cyan-400 py-1 transition-colors">Co-Working Lease</a> -->
-        <a href="associates.html" class="hover:text-cyan-400 py-1 transition-colors">Partners</a>
+        <a href="leadership.html" class="hover:text-cyan-400 py-1 transition-colors">Our Team</a>
         <a href="careers.html" class="hover:text-cyan-400 py-1 transition-colors">Careers</a>
         <a href="contact.html" class="hover:text-cyan-400 py-1 transition-colors">Contact Us</a>
-        <a href="login.html" class="hover:text-cyan-400 py-1 transition-colors">Dashboard Login</a>
       </nav>
     </div>
   </div>
 
-  <main class="flex-grow">
+  <main id="main-content" tabindex="-1" class="flex-grow">
     
     <!-- PAGE HERO -->
     <section class="py-16 sm:py-24 border-b border-slate-200/80 dark:border-slate-800/80 relative overflow-hidden" id="hero">
@@ -125,12 +121,12 @@
       <!-- Gradient & Ambient Overlays (ensures crystal clear readability) -->
       <div class="absolute inset-0 z-[1] hero-bg-overlay-center pointer-events-none"></div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center max-w-4xl space-y-6 reveal-on-scroll">
+      <div class="mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center max-w-4xl space-y-6 reveal-on-scroll">
         <span class="hero-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">
           <i class="fas fa-compass text-cyan-400"></i> Connected Expertise &bull; 20 Ways Forward
         </span>
 
-        <h1 class="letter-reveal hero-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+        <h1 class="hero-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
           Two Strengths. <span class="text-gradient">One Direction.</span>
         </h1>
 
@@ -160,9 +156,9 @@
         
         <!-- FILTER BUTTONS -->
         <div class="flex flex-wrap justify-center gap-3 mb-16 reveal-on-scroll">
-          <button data-filter="all" class="filter-btn active-filter px-5 py-2.5 rounded-xl font-bold text-xs transition-all border border-slate-700">All 20 Capabilities</button>
-          <button data-filter="branding" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-xs transition-all border border-slate-700">📣 Digital Branding (10)</button>
-          <button data-filter="it-solutions" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-xs transition-all border border-slate-700">💻 IT & Business Solutions (10)</button>
+          <button type="button" data-filter="all" class="filter-btn active-filter px-5 py-2.5 rounded-xl font-bold text-xs transition-all border border-slate-700">All 20 Capabilities</button>
+          <button type="button" data-filter="branding" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-xs transition-all border border-slate-700">Digital Branding (10)</button>
+          <button type="button" data-filter="it-solutions" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-xs transition-all border border-slate-700">IT & Business Solutions (10)</button>
         </div>
 
         <!-- ========================================== -->
@@ -174,12 +170,12 @@
               I
             </div>
             <div>
-              <h2 class="letter-reveal text-2xl sm:text-3xl font-extrabold text-white">Digital Branding</h2>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Digital Branding</h2>
               <p class="text-xs sm:text-sm text-cyan-400">Executive visibility & digital growth — To shape, publish and grow your brand and reach.</p>
             </div>
           </div>
 
-          <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8" data-reveal-group>
+          <div class="grid md:grid-cols-2 gap-8" data-reveal-group>
             
             <!-- 01: Brand Identity & Logo Design  -->
             <div data-category="branding" class="filter-item service-card group glass-panel p-8 rounded-3xl border border-slate-800 hover:border-cyan-500/50 transition-all space-y-4 flex flex-col justify-between reveal-on-scroll hover:-translate-y-1">
@@ -190,7 +186,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest bg-cyan-950 px-3 py-1 rounded-full border border-cyan-500/30">01 / Digital Branding</span>
-                  <span class="text-xs font-mono text-slate-400">Page 10</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">Brand Identity & Logo Design</h3>
                 <h4 class="text-sm font-semibold text-cyan-300">Look Like Who You Really Are</h4>
@@ -223,7 +218,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest bg-cyan-950 px-3 py-1 rounded-full border border-cyan-500/30">02 / Digital Branding</span>
-                  <span class="text-xs font-mono text-slate-400">Page 11</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">Digital Marketing Strategy</h3>
                 <h4 class="text-sm font-semibold text-cyan-300">A Plan, Not Guesswork</h4>
@@ -256,7 +250,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest bg-cyan-950 px-3 py-1 rounded-full border border-cyan-500/30">03 / Digital Branding</span>
-                  <span class="text-xs font-mono text-slate-400">Page 12</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">SEO & Online Visibility</h3>
                 <h4 class="text-sm font-semibold text-cyan-300">Get Found When It Counts</h4>
@@ -289,7 +282,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest bg-cyan-950 px-3 py-1 rounded-full border border-cyan-500/30">04 / Digital Branding</span>
-                  <span class="text-xs font-mono text-slate-400">Page 13</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">Social Media Management</h3>
                 <h4 class="text-sm font-semibold text-cyan-300">Stay Active - Leave the Stress</h4>
@@ -322,7 +314,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest bg-cyan-950 px-3 py-1 rounded-full border border-cyan-500/30">05 / Digital Branding</span>
-                  <span class="text-xs font-mono text-slate-400">Page 14</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">Content Creation</h3>
                 <h4 class="text-sm font-semibold text-cyan-300">Words and Visuals That Build Trust</h4>
@@ -342,7 +333,7 @@
                 </div>
               </div>
               <div class="relative z-10 pt-4 border-t border-slate-800">
-                <p class="text-xs sm:text-sm text-slate-200 font-medium italic">"You end up with a library of high-quality content and portray, that supports your website, social media and emails."</p>
+                <p class="text-xs sm:text-sm text-slate-200 font-medium italic">"You end up with a library of high-quality content and imagery that supports your website, social media and emails."</p>
               </div>
             </div>
 
@@ -355,7 +346,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest bg-cyan-950 px-3 py-1 rounded-full border border-cyan-500/30">06 / Digital Branding</span>
-                  <span class="text-xs font-mono text-slate-400">Page 15</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">Podcasting & Audio Production</h3>
                 <h4 class="text-sm font-semibold text-cyan-300">Become a Voice Worth Listening To</h4>
@@ -388,7 +378,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest bg-cyan-950 px-3 py-1 rounded-full border border-cyan-500/30">07 / Digital Branding</span>
-                  <span class="text-xs font-mono text-slate-400">Page 16</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">Video Marketing</h3>
                 <h4 class="text-sm font-semibold text-cyan-300">Show It. Don't Just Tell It.</h4>
@@ -421,7 +410,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest bg-cyan-950 px-3 py-1 rounded-full border border-cyan-500/30">08 / Digital Branding</span>
-                  <span class="text-xs font-mono text-slate-400">Page 17</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">E-mail Campaigns</h3>
                 <h4 class="text-sm font-semibold text-cyan-300">Reach People Who Already Know You</h4>
@@ -454,7 +442,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest bg-cyan-950 px-3 py-1 rounded-full border border-cyan-500/30">09 / Digital Branding</span>
-                  <span class="text-xs font-mono text-slate-400">Page 18</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">Lead Generation</h3>
                 <h4 class="text-sm font-semibold text-cyan-300">More Enquiries. Better Growth.</h4>
@@ -487,7 +474,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest bg-cyan-950 px-3 py-1 rounded-full border border-cyan-500/30">10 / Digital Branding</span>
-                  <span class="text-xs font-mono text-slate-400">Page 19</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">Analytics & Reporting</h3>
                 <h4 class="text-sm font-semibold text-cyan-300">Know What's Working</h4>
@@ -523,12 +509,12 @@
               II
             </div>
             <div>
-              <h2 class="letter-reveal text-2xl sm:text-3xl font-extrabold text-white">IT & Business Solutions</h2>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">IT & Business Solutions</h2>
               <p class="text-xs sm:text-sm text-indigo-400">360 degree IT & business solutions — To build, secure, deploy and support the technology you depend on.</p>
             </div>
           </div>
 
-          <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8" data-reveal-group>
+          <div class="grid md:grid-cols-2 gap-8" data-reveal-group>
             
             <!-- 11: IT Consulting  -->
             <div data-category="it-solutions" class="filter-item service-card group glass-panel p-8 rounded-3xl border border-slate-800 hover:border-indigo-500/50 transition-all space-y-4 flex flex-col justify-between reveal-on-scroll hover:-translate-y-1">
@@ -539,7 +525,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest bg-indigo-950 px-3 py-1 rounded-full border border-indigo-500/30">11 / IT Solutions</span>
-                  <span class="text-xs font-mono text-slate-400">Page 20</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">IT Consulting</h3>
                 <h4 class="text-sm font-semibold text-indigo-300">Think Before You Spend</h4>
@@ -572,7 +557,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest bg-indigo-950 px-3 py-1 rounded-full border border-indigo-500/30">12 / IT Solutions</span>
-                  <span class="text-xs font-mono text-slate-400">Page 21</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">Custom Software Development</h3>
                 <h4 class="text-sm font-semibold text-indigo-300">Software That Fits You, Not the Other Way Round</h4>
@@ -604,10 +588,9 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest bg-indigo-950 px-3 py-1 rounded-full border border-indigo-500/30">13 / IT Solutions</span>
-                  <span class="text-xs font-mono text-slate-400">Page 22</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">Web & Mobile Applications</h3>
-                <h4 class="text-sm font-semibold text-indigo-300">The Digital World is at Your Fingertip</h4>
+                <h4 class="text-sm font-semibold text-indigo-300">The Digital World is at Your Fingertips</h4>
                 <p class="text-sm sm:text-base font-medium text-slate-100 leading-relaxed">
                   Your website or app is often the first thing a customer sees. It must load fast, be easy to use and look right on every screen, from a phone to a large monitor.
                 </p>
@@ -637,7 +620,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest bg-indigo-950 px-3 py-1 rounded-full border border-indigo-500/30">14 / IT Solutions</span>
-                  <span class="text-xs font-mono text-slate-400">Page 23</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">Systems Integration</h3>
                 <h4 class="text-sm font-semibold text-indigo-300">Make Your Tools Talk to Each Other</h4>
@@ -670,7 +652,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest bg-indigo-950 px-3 py-1 rounded-full border border-indigo-500/30">15 / IT Solutions</span>
-                  <span class="text-xs font-mono text-slate-400">Page 24</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">Database Management</h3>
                 <h4 class="text-sm font-semibold text-indigo-300">Your Data: Fast, Safe and Recoverable</h4>
@@ -703,7 +684,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest bg-indigo-950 px-3 py-1 rounded-full border border-indigo-500/30">16 / IT Solutions</span>
-                  <span class="text-xs font-mono text-slate-400">Page 25</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">Networking</h3>
                 <h4 class="text-sm font-semibold text-indigo-300">A Network You Never Have to Think About</h4>
@@ -736,7 +716,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest bg-indigo-950 px-3 py-1 rounded-full border border-indigo-500/30">17 / IT Solutions</span>
-                  <span class="text-xs font-mono text-slate-400">Page 26</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">IT Training</h3>
                 <h4 class="text-sm font-semibold text-indigo-300">Skills That Stay With You</h4>
@@ -769,7 +748,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest bg-indigo-950 px-3 py-1 rounded-full border border-indigo-500/30">18 / IT Solutions</span>
-                  <span class="text-xs font-mono text-slate-400">Page 27</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">Managed Services</h3>
                 <h4 class="text-sm font-semibold text-indigo-300">Your Own IT Team, Without Hiring One</h4>
@@ -802,7 +780,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest bg-indigo-950 px-3 py-1 rounded-full border border-indigo-500/30">19 / IT Solutions</span>
-                  <span class="text-xs font-mono text-slate-400">Page 28</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">DevOps & Cloud Infrastructure</h3>
                 <h4 class="text-sm font-semibold text-indigo-300">Launch Faster. Stay Online. Avoid Unexpected Costs.</h4>
@@ -835,7 +812,6 @@
               <div class="relative z-10 space-y-4">
                 <div class="flex justify-between items-start">
                   <span class="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest bg-indigo-950 px-3 py-1 rounded-full border border-indigo-500/30">20 / IT Solutions</span>
-                  <span class="text-xs font-mono text-slate-400">Page 29</span>
                 </div>
                 <h3 class="text-2xl font-bold text-white">Cybersecurity</h3>
                 <h4 class="text-sm font-semibold text-indigo-300">Protect What Matters Most</h4>
@@ -868,12 +844,12 @@
     <!-- CONSULTATION CTA -->
     <section class="py-16 bg-slate-950/60 border-b border-slate-800/80">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 reveal-on-scroll">
-        <h2 class="letter-reveal text-2xl sm:text-3xl font-extrabold text-white">Need a Tailored Growth or IT Proposal?</h2>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Need a Tailored Growth or IT Proposal?</h2>
         <p class="text-xs sm:text-sm text-slate-300">
           Tell us about your requirements. One partner, every possibility — right here in Thiruvananthapuram.
         </p>
         <div class="pt-4 flex justify-center gap-4">
-          <button onclick="openModal('inquiry-modal')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg text-xs uppercase tracking-wider">
+          <button type="button" onclick="openModal('inquiry-modal')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg text-xs uppercase tracking-wider">
             Request Proposal &rarr;
           </button>
           <a href="contact.html" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-8 py-3.5 rounded-xl border border-slate-700 text-xs uppercase tracking-wider">
@@ -904,7 +880,7 @@
           <div class="text-xs text-slate-200 space-y-2 pt-2">
             <p><i class="fas fa-location-dot text-cyan-400 mr-2"></i> <strong class="text-white">Registered Address:</strong> J-1A, TC 9/479(1) 23/2773, Jawahar Nagar, Kowdiar, Thiruvananthapuram, Kerala 695003</p>
             <p><i class="fas fa-phone text-emerald-400 mr-2"></i> <strong class="text-white">Phone:</strong> <a href="tel:+914712720004" class="hover:text-cyan-400 transition-colors">+91 471 2720004</a> &nbsp;|&nbsp; <a href="tel:+919847738252" class="hover:text-cyan-400 transition-colors">+91 98477 38252</a></p>
-            <p><i class="fas fa-envelope text-cyan-400 mr-2"></i> <strong class="text-white">Email:</strong> nellystechai@gmail.com</p>
+            <p><i class="fas fa-envelope text-cyan-400 mr-2"></i> <strong class="text-white">Email:</strong> <a href="mailto:contact@nellystech.in" class="hover:text-cyan-400 transition-colors">contact@nellystech.in</a></p>
             <p><i class="fas fa-globe text-indigo-400 mr-2"></i> <strong class="text-white">Web:</strong> nellystech.in</p>
           </div>
         </div>
@@ -915,8 +891,7 @@
             <li><a href="../index.html" class="hover:text-cyan-400 transition-colors">Home</a></li>
             <li><a href="about.html" class="hover:text-cyan-400 transition-colors">About Us</a></li>
             <li><a href="services.html" class="hover:text-cyan-400 transition-colors">Services</a></li>
-            <!-- <li><a href="portfolio.html" class="hover:text-cyan-400 transition-colors">Portfolio</a></li> -->
-            <li><a href="leadership.html" class="hover:text-cyan-400 transition-colors">Leadership</a></li>
+            <li><a href="leadership.html" class="hover:text-cyan-400 transition-colors">Our Team</a></li>
             <li><a href="careers.html" class="hover:text-cyan-400 transition-colors">Careers</a></li>
           </ul>
         </div>
@@ -926,7 +901,6 @@
           <ul class="space-y-2 text-xs text-slate-200">
             <li><a href="services.html#branding" class="hover:text-cyan-400 transition-colors">Digital Branding</a></li>
             <li><a href="services.html#tech" class="hover:text-cyan-400 transition-colors">IT & Business</a></li>
-            <!-- <li><a href="coworking.html" class="hover:text-cyan-400 transition-colors">Co-Working Lease</a></li> -->
             <li><a href="contact.html" class="hover:text-cyan-400 transition-colors">Contact Kowdiar HQ</a></li>
           </ul>
         </div>
@@ -944,6 +918,7 @@
 
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
         <p>&copy; 2026 Nellys Tech Private Limited. All Rights Reserved.</p>
+        <div class="flex gap-6"><a href="privacy.html" class="hover:text-cyan-400">Privacy Policy</a><a href="terms.html" class="hover:text-cyan-400">Terms of Service</a></div>
       </div>
     </div>
   </footer>
@@ -951,7 +926,7 @@
   <!-- MODAL: GENERAL INQUIRY -->
   <div id="inquiry-modal" class="modal-overlay fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="bg-[#0B0F19] border border-cyan-500/40 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
-      <button onclick="closeModal('inquiry-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
+      <button type="button" aria-label="Close modal" onclick="closeModal('inquiry-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
         <i class="fas fa-xmark"></i>
       </button>
       <h3 class="text-2xl font-bold text-white mb-1">Submit Inquiry</h3>
@@ -960,15 +935,15 @@
       <form data-form-name="General Inquiry" class="space-y-4 text-sm">
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
-          <input type="text" required placeholder="Your Name" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500">
+          <input type="text" required name="Full Name" placeholder="Your Name" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500">
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address</label>
-          <input type="email" required placeholder="your.name@company.com" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500">
+          <input type="email" required name="Email" placeholder="your.name@company.com" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500">
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Select Service</label>
-          <select class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500">
+          <select name="Service" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500">
             <optgroup label="Digital Branding (10)">
               <option>01. Brand Identity & Logo Design</option>
               <option>02. Digital Marketing Strategy</option>
@@ -997,7 +972,7 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Project Details</label>
-          <textarea rows="3" required placeholder="Describe your goals..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500"></textarea>
+          <textarea name="Requirements" rows="3" required placeholder="Describe your goals..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-cyan-500"></textarea>
         </div>
         <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold py-3 rounded-xl shadow-lg">
           Send Inquiry &rarr;

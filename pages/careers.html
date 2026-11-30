@@ -2,20 +2,24 @@
 <html lang="en" class="scroll-smooth" data-theme="dark">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Careers & Talent Portal - Nellys Tech Pvt. Ltd.</title>
-  <meta name="description" content="Explore career opportunities at Nellys Tech Pvt. Ltd. in Kowdiar, Thiruvananthapuram. Join our unified team across Software Engineering, Cloud, Cybersecurity, Digital Branding, Podcasting & Growth.">
+  <meta name="description" content="Explore software engineering, cloud DevOps, cybersecurity, and digital branding careers at Nellys Tech Pvt. Ltd. in Thiruvananthapuram.">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script src="../tailwind.cdn.js"></script>
-  <script>
-    if (!window.tailwind) {
-      document.write('<script src="https://cdn.tailwindcss.com"><\/script>');
-    }
-  </script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="../css/global.css">
+  <link rel="canonical" href="https://nellystech.in/pages/careers.html">
+  <meta property="og:site_name" content="Nellys Tech Pvt. Ltd.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Careers & Talent Portal - Nellys Tech Pvt. Ltd.">
+  <meta property="og:description" content="Explore software engineering, cloud DevOps, cybersecurity, and digital branding careers at Nellys Tech Pvt. Ltd. in Thiruvananthapuram.">
+  <meta property="og:url" content="https://nellystech.in/pages/careers.html">
+  <meta name="twitter:card" content="summary">
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- TOP ANNOUNCEMENT BAR -->
   <div class="top-announcement-bar border-b text-xs py-2 px-4">
@@ -41,27 +45,25 @@
         <a href="../index.html" class="nav-link hover:text-white transition-colors">Home</a>
         <a href="about.html" class="nav-link hover:text-white transition-colors">About Us</a>
         <a href="services.html" class="nav-link hover:text-white transition-colors">Services</a>
-        <a href="leadership.html" class="nav-link hover:text-white transition-colors">Leadership</a>
-        <a href="associates.html" class="nav-link hover:text-white transition-colors">Partners</a>
+        <a href="leadership.html" class="nav-link hover:text-white transition-colors">Our Team</a>
         <a href="careers.html" class="nav-link active font-semibold hover:text-white transition-colors">Careers</a>
         <a href="contact.html" class="nav-link hover:text-white transition-colors">Contact</a>
-        <a href="login.html" class="px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 font-bold border border-cyan-500/30 hover:bg-cyan-500/20 transition-colors">Dashboard</a>
       </nav>
 
       <div class="hidden sm:flex items-center gap-3 shrink-0">
-        <button class="theme-toggle-btn w-9 h-9 rounded-lg bg-slate-800/80 border border-slate-700/80 flex items-center justify-center transition-all hover:scale-105" title="Toggle Theme">
+        <button class="theme-toggle-btn w-9 h-9 rounded-lg bg-slate-800/80 border border-slate-700/80 flex items-center justify-center transition-all hover:scale-105" type="button" aria-label="Toggle Theme" title="Toggle Theme">
           <i class="fas fa-sun text-amber-400 text-sm"></i>
         </button>
-        <button onclick="openApplyModal('General / Open Application')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow-md shadow-cyan-500/20 transition-all transform hover:-translate-y-0.5 whitespace-nowrap">
+        <button type="button" onclick="openApplyModal('General / Open Application')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow-md shadow-cyan-500/20 transition-all transform hover:-translate-y-0.5 whitespace-nowrap">
           Apply Now
         </button>
       </div>
 
       <div class="flex xl:hidden items-center gap-2">
-        <button class="theme-toggle-btn w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center" title="Toggle Theme">
+        <button class="theme-toggle-btn w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center" type="button" aria-label="Toggle Theme" title="Toggle Theme">
           <i class="fas fa-sun text-amber-400 text-xs"></i>
         </button>
-        <button id="mobile-menu-btn" class="p-2 text-slate-300 hover:text-white focus:outline-none">
+        <button type="button" id="mobile-menu-btn" aria-label="Open navigation menu" class="p-2 text-slate-300 hover:text-white focus:outline-none">
           <i class="fas fa-bars text-xl"></i>
         </button>
       </div>
@@ -76,22 +78,20 @@
           <img src="../nellys-logo.svg" alt="Nellys Tech" class="h-7 w-auto">
           <span class="font-extrabold text-white text-lg">Nellys <span class="text-cyan-400">Tech</span></span>
         </div>
-        <button id="close-drawer-btn" class="text-slate-400 hover:text-white text-xl"><i class="fas fa-xmark"></i></button>
+        <button type="button" id="close-drawer-btn" aria-label="Close navigation menu" class="text-slate-400 hover:text-white text-xl"><i class="fas fa-xmark"></i></button>
       </div>
       <nav class="mt-6 flex flex-col space-y-4 font-medium text-slate-300">
         <a href="../index.html" class="hover:text-cyan-400 py-1 transition-colors">Home</a>
         <a href="about.html" class="hover:text-cyan-400 py-1 transition-colors">About Us</a>
         <a href="services.html" class="hover:text-cyan-400 py-1 transition-colors">Services</a>
-        <a href="leadership.html" class="hover:text-cyan-400 py-1 transition-colors">Leadership</a>
-        <a href="associates.html" class="hover:text-cyan-400 py-1 transition-colors">Partners</a>
+        <a href="leadership.html" class="hover:text-cyan-400 py-1 transition-colors">Our Team</a>
         <a href="careers.html" class="text-cyan-400 font-bold py-1 transition-colors">Careers</a>
         <a href="contact.html" class="hover:text-cyan-400 py-1 transition-colors">Contact Us</a>
-        <a href="login.html" class="hover:text-cyan-400 py-1 transition-colors">Dashboard Login</a>
       </nav>
     </div>
   </div>
 
-  <main class="flex-grow">
+  <main id="main-content" tabindex="-1" class="flex-grow">
 
     <!-- ══ HERO SECTION ══════════════════════════════════════════════ -->
     <section class="py-16 sm:py-24 border-b border-slate-200/80 dark:border-slate-800/80 relative overflow-hidden" id="hero">
@@ -111,7 +111,7 @@
             <i class="fas fa-briefcase text-cyan-400"></i> Careers at Nellys Tech &bull; Kowdiar, Thiruvananthapuram
           </span>
 
-          <h1 class="letter-reveal hero-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+          <h1 class="hero-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
             Build the Future With <span class="text-gradient">One Unified Team.</span>
           </h1>
 
@@ -127,7 +127,7 @@
             <a href="#open-roles" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-cyan-500/20 text-xs uppercase tracking-wider transition-all">
               Explore 8 Open Roles &rarr;
             </a>
-            <button onclick="openApplyModal('General / Open Application')" class="bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-semibold px-8 py-3.5 rounded-xl border border-slate-700 text-xs uppercase tracking-wider transition-all">
+            <button type="button" onclick="openApplyModal('General / Open Application')" class="bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-semibold px-8 py-3.5 rounded-xl border border-slate-700 text-xs uppercase tracking-wider transition-all">
               Send Open Application
             </button>
           </div>
@@ -163,7 +163,7 @@
           <span class="px-3 py-1 bg-cyan-950 text-cyan-400 text-xs font-bold rounded-full border border-cyan-500/30 uppercase tracking-wider inline-block">
             Life at Nellys Tech
           </span>
-          <h2 class="letter-reveal text-3xl sm:text-4xl font-extrabold text-white">Why Build Your Career Here</h2>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Why Build Your Career Here</h2>
           <p class="text-slate-300 text-sm">
             We believe great work happens when talented people have clarity, modern tools, and zero bureaucracy.
           </p>
@@ -244,7 +244,7 @@
             <span class="px-3 py-1 bg-indigo-950 text-indigo-400 text-xs font-bold rounded-full border border-indigo-500/30 uppercase tracking-wider inline-block">
               Career Portal &bull; 2026 Intake
             </span>
-            <h2 class="letter-reveal text-3xl sm:text-4xl font-extrabold text-white">Open Positions</h2>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Open Positions</h2>
             <p class="text-slate-300 text-sm max-w-2xl">
               Filter by department or search by skill to find your next role at Nellys Tech Pvt. Ltd.
             </p>
@@ -253,26 +253,26 @@
           <!-- Search Input -->
           <div class="relative w-full lg:w-80">
             <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input id="job-search-input" type="text" oninput="filterJobs()" placeholder="Search role or skill (e.g. React, SEO, Podcast)..."
+            <input id="job-search-input" aria-label="Search open positions" type="text" oninput="filterJobs()" placeholder="Search role or skill (e.g. React, SEO, Podcast)..."
               class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-4 py-3 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors">
           </div>
         </div>
 
         <!-- Department Filter Pills -->
         <div class="flex flex-wrap items-center gap-2.5 mb-10">
-          <button onclick="setDeptFilter('all', this)" class="job-dept-btn active-filter px-4 py-2 rounded-xl text-xs font-bold border border-cyan-500/40 bg-cyan-500/15 text-cyan-300 transition-all">
+          <button type="button" onclick="setDeptFilter('all', this)" class="job-dept-btn active-filter px-4 py-2 rounded-xl text-xs font-bold border border-cyan-500/40 bg-cyan-500/15 text-cyan-300 transition-all">
             All Departments (8)
           </button>
-          <button onclick="setDeptFilter('engineering', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-cyan-500/30 transition-all">
+          <button type="button" onclick="setDeptFilter('engineering', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-cyan-500/30 transition-all">
             <i class="fas fa-code text-cyan-400 mr-1.5"></i>Engineering &amp; Cloud (3)
           </button>
-          <button onclick="setDeptFilter('branding', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-indigo-500/30 transition-all">
+          <button type="button" onclick="setDeptFilter('branding', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-indigo-500/30 transition-all">
             <i class="fas fa-palette text-indigo-400 mr-1.5"></i>Brand &amp; Creative Studio (2)
           </button>
-          <button onclick="setDeptFilter('growth', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-purple-500/30 transition-all">
+          <button type="button" onclick="setDeptFilter('growth', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-purple-500/30 transition-all">
             <i class="fas fa-chart-line text-purple-400 mr-1.5"></i>Digital Growth &amp; SEO (2)
           </button>
-          <button onclick="setDeptFilter('security', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-emerald-500/30 transition-all">
+          <button type="button" onclick="setDeptFilter('security', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-emerald-500/30 transition-all">
             <i class="fas fa-shield-halved text-emerald-400 mr-1.5"></i>Cybersecurity &amp; Support (1)
           </button>
         </div>
@@ -299,7 +299,7 @@
               </div>
 
               <p class="text-xs text-slate-300 leading-relaxed">
-                Architect and deliver custom enterprise web platforms, SaaS portals, ERP modules, and API integrations for clients under Pillar II (Services 11, 12 &amp; 18).
+                Architect and deliver custom enterprise web platforms, SaaS portals, ERP modules, and API integrations for clients under Pillar II (Services 12, 13 &amp; 14).
               </p>
 
               <div class="flex flex-wrap gap-1.5 pt-1">
@@ -312,7 +312,7 @@
 
             <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
               <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button onclick="openApplyModal('Senior Full-Stack Software Engineer (REQ-ENG-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+              <button type="button" onclick="openApplyModal('Senior Full-Stack Software Engineer (REQ-ENG-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
                 Apply for Role &rarr;
               </button>
             </div>
@@ -337,7 +337,7 @@
               </div>
 
               <p class="text-xs text-slate-300 leading-relaxed">
-                Lead cloud migrations, CI/CD automation, high-availability database clusters, and containerized deployments across AWS, Azure, and GCP (Services 14 &amp; 19).
+                Lead cloud migrations, CI/CD automation, high-availability database clusters, and containerized deployments across AWS, Azure, and GCP (Services 18 &amp; 19).
               </p>
 
               <div class="flex flex-wrap gap-1.5 pt-1">
@@ -350,7 +350,7 @@
 
             <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
               <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button onclick="openApplyModal('Cloud Infrastructure & DevOps Engineer (REQ-ENG-02)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+              <button type="button" onclick="openApplyModal('Cloud Infrastructure & DevOps Engineer (REQ-ENG-02)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
                 Apply for Role &rarr;
               </button>
             </div>
@@ -388,7 +388,7 @@
 
             <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
               <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button onclick="openApplyModal('Mobile Application Developer (REQ-ENG-03)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+              <button type="button" onclick="openApplyModal('Mobile Application Developer (REQ-ENG-03)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
                 Apply for Role &rarr;
               </button>
             </div>
@@ -413,7 +413,7 @@
               </div>
 
               <p class="text-xs text-slate-300 leading-relaxed">
-                Craft distinctive brand identities, visual style guides, executive presentation decks, and high-converting web/mobile design systems (Services 02 &amp; 12).
+                Craft distinctive brand identities, visual style guides, executive presentation decks, and high-converting web/mobile design systems (Services 01 &amp; 07).
               </p>
 
               <div class="flex flex-wrap gap-1.5 pt-1">
@@ -426,7 +426,7 @@
 
             <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
               <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button onclick="openApplyModal('Senior Brand Identity & UI/UX Designer (REQ-BRD-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+              <button type="button" onclick="openApplyModal('Senior Brand Identity & UI/UX Designer (REQ-BRD-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
                 Apply for Role &rarr;
               </button>
             </div>
@@ -464,7 +464,7 @@
 
             <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
               <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button onclick="openApplyModal('Podcast, Audio & Video Production Specialist (REQ-BRD-02)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+              <button type="button" onclick="openApplyModal('Podcast, Audio & Video Production Specialist (REQ-BRD-02)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
                 Apply for Role &rarr;
               </button>
             </div>
@@ -489,7 +489,7 @@
               </div>
 
               <p class="text-xs text-slate-300 leading-relaxed">
-                Shape thought-leadership narratives, LinkedIn executive positioning, PR articles, and high-authority copywriting for founders and business leaders (Services 01, 03, 04 &amp; 08).
+                Shape thought-leadership narratives, LinkedIn executive positioning, PR articles, and high-authority copywriting for founders and business leaders (Services 04, 05, 06 &amp; 08).
               </p>
 
               <div class="flex flex-wrap gap-1.5 pt-1">
@@ -502,7 +502,7 @@
 
             <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
               <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button onclick="openApplyModal('Executive Personal Branding & Content Strategist (REQ-GRW-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+              <button type="button" onclick="openApplyModal('Executive Personal Branding & Content Strategist (REQ-GRW-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
                 Apply for Role &rarr;
               </button>
             </div>
@@ -527,7 +527,7 @@
               </div>
 
               <p class="text-xs text-slate-300 leading-relaxed">
-                Drive technical SEO, local &amp; global search rankings, Google/Meta/LinkedIn paid acquisition funnels, and ROI analytics (Services 05 &amp; 10).
+                Drive technical SEO, local &amp; global search rankings, Google/Meta/LinkedIn paid acquisition funnels, and ROI analytics (Services 02, 03 &amp; 09).
               </p>
 
               <div class="flex flex-wrap gap-1.5 pt-1">
@@ -540,7 +540,7 @@
 
             <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
               <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button onclick="openApplyModal('SEO & Performance Marketing Specialist (REQ-GRW-02)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+              <button type="button" onclick="openApplyModal('SEO & Performance Marketing Specialist (REQ-GRW-02)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
                 Apply for Role &rarr;
               </button>
             </div>
@@ -565,7 +565,7 @@
               </div>
 
               <p class="text-xs text-slate-300 leading-relaxed">
-                Maintain our "Security by Default" promise through vulnerability assessments, endpoint hardening, backup verification, and proactive 24/7 client systems support (Services 15 &amp; 17).
+                Maintain our "Security by Default" promise through vulnerability assessments, endpoint hardening, backup verification, and proactive 24/7 client systems support (Services 18 &amp; 20).
               </p>
 
               <div class="flex flex-wrap gap-1.5 pt-1">
@@ -578,7 +578,7 @@
 
             <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
               <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button onclick="openApplyModal('Cybersecurity & Managed IT Support Engineer (REQ-SEC-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+              <button type="button" onclick="openApplyModal('Cybersecurity & Managed IT Support Engineer (REQ-SEC-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
                 Apply for Role &rarr;
               </button>
             </div>
@@ -591,7 +591,7 @@
           <i class="fas fa-magnifying-glass text-2xl text-cyan-400 mb-3"></i>
           <h3 class="text-lg font-bold text-white">No exact role matched your filter</h3>
           <p class="text-xs text-slate-400 mt-1 mb-4">We are always looking for exceptional engineers, designers, and marketers.</p>
-          <button onclick="openApplyModal('General / Open Application')" class="px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs">
+          <button type="button" onclick="openApplyModal('General / Open Application')" class="px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs">
             Submit an Open Application
           </button>
         </div>
@@ -607,7 +607,7 @@
           <span class="px-3 py-1 bg-emerald-950 text-emerald-400 text-xs font-bold rounded-full border border-emerald-500/30 uppercase tracking-wider inline-block">
             Candidate Experience
           </span>
-          <h2 class="letter-reveal text-3xl sm:text-4xl font-extrabold text-white">Simple, Transparent Hiring</h2>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Simple, Transparent Hiring</h2>
           <p class="text-slate-300 text-sm">
             Respecting your time is part of who we are. Our hiring process is fast, practical, and free of unnecessary hoops.
           </p>
@@ -649,15 +649,15 @@
           <span class="px-3 py-1 bg-cyan-500/10 text-cyan-400 text-xs font-bold rounded-full border border-cyan-500/20 uppercase tracking-wider inline-block">
             Don't See Your Exact Role?
           </span>
-          <h2 class="letter-reveal text-3xl font-extrabold text-white">Send an Open Application</h2>
+          <h2 class="text-3xl font-extrabold text-white">Send an Open Application</h2>
           <p class="text-slate-300 text-sm">
             Whether you are an experienced architect, creative director, or an ambitious graduate seeking a fellowship/internship in Thiruvananthapuram, we would love to hear from you.
           </p>
           <div class="pt-4 flex flex-wrap justify-center gap-4">
-            <button onclick="openApplyModal('General / Open Application & Fellowship')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg text-xs uppercase tracking-wider">
+            <button type="button" onclick="openApplyModal('General / Open Application & Fellowship')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg text-xs uppercase tracking-wider">
               Submit Your Profile &rarr;
             </button>
-            <a href="mailto:nellystechai@gmail.com?subject=Career%20Application%20-%20Nellys%20Tech" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-8 py-3.5 rounded-xl border border-slate-700 text-xs uppercase tracking-wider">
+            <a href="mailto:contact@nellystech.in?subject=Career%20Application%20-%20Nellys%20Tech" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-8 py-3.5 rounded-xl border border-slate-700 text-xs uppercase tracking-wider">
               <i class="fas fa-envelope mr-1.5 text-cyan-400"></i> Email HR Desk
             </a>
           </div>
@@ -686,7 +686,7 @@
           <div class="text-xs text-slate-200 space-y-2 pt-2">
             <p><i class="fas fa-location-dot text-cyan-400 mr-2"></i> <strong class="text-white">Registered Address:</strong> J-1A, TC 9/479(1) 23/2773, Jawahar Nagar, Kowdiar, Thiruvananthapuram, Kerala 695003</p>
             <p><i class="fas fa-phone text-emerald-400 mr-2"></i> <strong class="text-white">Phone:</strong> <a href="tel:+914712720004" class="hover:text-cyan-400 transition-colors">+91 471 2720004</a> &nbsp;|&nbsp; <a href="tel:+919847738252" class="hover:text-cyan-400 transition-colors">+91 98477 38252</a></p>
-            <p><i class="fas fa-envelope text-cyan-400 mr-2"></i> <strong class="text-white">Email:</strong> nellystechai@gmail.com</p>
+            <p><i class="fas fa-envelope text-cyan-400 mr-2"></i> <strong class="text-white">Email:</strong> <a href="mailto:contact@nellystech.in" class="hover:text-cyan-400 transition-colors">contact@nellystech.in</a></p>
             <p><i class="fas fa-globe text-indigo-400 mr-2"></i> <strong class="text-white">Web:</strong> nellystech.in</p>
           </div>
         </div>
@@ -697,7 +697,7 @@
             <li><a href="../index.html" class="hover:text-cyan-400 transition-colors">Home</a></li>
             <li><a href="about.html" class="hover:text-cyan-400 transition-colors">About Us</a></li>
             <li><a href="services.html" class="hover:text-cyan-400 transition-colors">Services (20)</a></li>
-            <li><a href="leadership.html" class="hover:text-cyan-400 transition-colors">Leadership</a></li>
+            <li><a href="leadership.html" class="hover:text-cyan-400 transition-colors">Our Team</a></li>
             <li><a href="careers.html" class="text-cyan-400 font-semibold transition-colors">Careers Portal</a></li>
           </ul>
         </div>
@@ -707,7 +707,6 @@
           <ul class="space-y-2 text-xs text-slate-200">
             <li><a href="services.html#branding" class="hover:text-cyan-400 transition-colors">Digital Branding (10)</a></li>
             <li><a href="services.html#tech" class="hover:text-cyan-400 transition-colors">IT &amp; Business (10)</a></li>
-            <li><a href="associates.html" class="hover:text-cyan-400 transition-colors">Strategic Partners</a></li>
             <li><a href="contact.html" class="hover:text-cyan-400 transition-colors">Contact Kowdiar HQ</a></li>
           </ul>
         </div>
@@ -725,6 +724,10 @@
 
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
         <p>&copy; 2026 Nellys Tech Private Limited. All Rights Reserved.</p>
+        <div class="flex gap-6">
+          <a href="privacy.html" class="hover:text-cyan-400">Privacy Policy</a>
+          <a href="terms.html" class="hover:text-cyan-400">Terms of Service</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -732,14 +735,14 @@
   <!-- ══ MODAL: JOB APPLICATION ════════════════════════════════════ -->
   <div id="apply-modal" class="modal-overlay fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
     <div class="bg-[#0B0F19] border border-cyan-500/40 rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative my-8">
-      <button onclick="closeModal('apply-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
+      <button type="button" aria-label="Close modal" onclick="closeModal('apply-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
         <i class="fas fa-xmark"></i>
       </button>
       <span class="text-[10px] font-mono uppercase tracking-widest text-cyan-400">Nellys Tech Talent Portal</span>
       <h3 class="text-2xl font-bold text-white mt-0.5 mb-1">Apply for Position</h3>
       <p class="text-xs text-slate-400 mb-5">Jawahar Nagar, Kowdiar, Thiruvananthapuram &bull; Direct Team Review</p>
 
-      <form id="career-apply-form" onsubmit="submitCareerApplication(event)" class="space-y-4 text-sm">
+      <form id="career-apply-form" data-form-name="Career Application" class="space-y-4 text-sm">
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Selected Role</label>
           <input id="apply-role-input" type="text" required readonly class="w-full bg-slate-900/90 border border-cyan-500/40 rounded-xl px-4 py-2.5 text-cyan-300 font-semibold text-xs focus:outline-none">
@@ -763,7 +766,7 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1">Total Experience *</label>
-            <select id="apply-exp" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white text-xs focus:outline-none focus:border-cyan-500">
+            <select name="Experience" id="apply-exp" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white text-xs focus:outline-none focus:border-cyan-500">
               <option>2–4 Years</option>
               <option>4–7 Years</option>
               <option>7+ Years (Senior / Lead)</option>
@@ -779,7 +782,7 @@
 
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Why Nellys Tech &amp; Key Highlights</label>
-          <textarea id="apply-notes" rows="3" required placeholder="Briefly share your strongest projects, skills, and notice period..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white text-xs focus:outline-none focus:border-cyan-500"></textarea>
+          <textarea name="Requirements" id="apply-notes" rows="3" required placeholder="Briefly share your strongest projects, skills, and notice period..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-white text-xs focus:outline-none focus:border-cyan-500"></textarea>
         </div>
 
         <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold py-3 rounded-xl shadow-lg text-xs uppercase tracking-wider">
@@ -787,12 +790,6 @@
         </button>
       </form>
     </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="career-toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-slate-900 border border-emerald-500/50 text-white text-xs shadow-2xl">
-    <i class="fas fa-circle-check text-emerald-400 text-base"></i>
-    <span id="career-toast-msg">Application received! Our team at Kowdiar HQ will review your profile shortly.</span>
   </div>
 
   <script src="../js/global.js"></script>
@@ -843,27 +840,6 @@
         const m = document.getElementById('apply-modal');
         if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
       }
-    }
-
-    function submitCareerApplication(e) {
-      e.preventDefault();
-      const role = document.getElementById('apply-role-input').value;
-      const name = document.getElementById('apply-name').value;
-      if (typeof closeModal === 'function') {
-        closeModal('apply-modal');
-      }
-      const toast = document.getElementById('career-toast');
-      const msg   = document.getElementById('career-toast-msg');
-      if (toast && msg) {
-        msg.textContent = `Thank you, ${name}! Your application for "${role}" has been logged with Nellys Tech HR.`;
-        toast.classList.remove('hidden');
-        toast.classList.add('flex');
-        setTimeout(() => {
-          toast.classList.add('hidden');
-          toast.classList.remove('flex');
-        }, 4500);
-      }
-      e.target.reset();
     }
   </script>
 </body>
