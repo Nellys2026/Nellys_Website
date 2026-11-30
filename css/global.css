@@ -438,6 +438,12 @@ footer strong { color: #FFFFFF !important; }
   color: #0369A1 !important;
 }
 
+[data-theme="light"] [class*="from-cyan-950"] {
+  background: #E0F2FE !important;
+  background-image: none !important;
+  border-color: #7DD3FC !important;
+}
+
 [data-theme="light"] #cta-section {
   background: var(--bg-surface) !important;
 }
