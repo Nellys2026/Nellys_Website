@@ -61,7 +61,7 @@
         <button class="theme-toggle-btn w-9 h-9 rounded-lg bg-slate-800/80 border border-slate-700/80 flex items-center justify-center transition-all hover:scale-105" type="button" aria-label="Toggle Theme" title="Toggle Theme">
           <i class="fas fa-sun text-amber-400 text-sm"></i>
         </button>
-        <button onclick="openModal('inquiry-modal')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow-md shadow-cyan-500/20 transition-all transform hover:-translate-y-0.5 whitespace-nowrap">
+        <button type="button" onclick="openModal('inquiry-modal')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow-md shadow-cyan-500/20 transition-all transform hover:-translate-y-0.5 whitespace-nowrap">
           Inquire Now
         </button>
       </div>
@@ -117,7 +117,7 @@
       <!-- Gradient & Ambient Overlays (ensures crystal clear readability) -->
       <div class="absolute inset-0 z-[1] hero-bg-overlay-center pointer-events-none"></div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center max-w-4xl space-y-6 reveal-on-scroll">
+      <div class="mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center max-w-4xl space-y-6 reveal-on-scroll">
         <span class="hero-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">
           <i class="fas fa-compass text-cyan-400"></i> Connected Expertise &bull; 20 Ways Forward
         </span>
@@ -152,9 +152,9 @@
         
         <!-- FILTER BUTTONS -->
         <div class="flex flex-wrap justify-center gap-3 mb-16 reveal-on-scroll">
-          <button data-filter="all" class="filter-btn active-filter px-5 py-2.5 rounded-xl font-bold text-xs transition-all border border-slate-700">All 20 Capabilities</button>
-          <button data-filter="branding" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-xs transition-all border border-slate-700">Digital Branding (10)</button>
-          <button data-filter="it-solutions" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-xs transition-all border border-slate-700">IT & Business Solutions (10)</button>
+          <button type="button" data-filter="all" class="filter-btn active-filter px-5 py-2.5 rounded-xl font-bold text-xs transition-all border border-slate-700">All 20 Capabilities</button>
+          <button type="button" data-filter="branding" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-xs transition-all border border-slate-700">Digital Branding (10)</button>
+          <button type="button" data-filter="it-solutions" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-xs transition-all border border-slate-700">IT & Business Solutions (10)</button>
         </div>
 
         <!-- ========================================== -->
@@ -171,7 +171,7 @@
             </div>
           </div>
 
-          <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8" data-reveal-group>
+          <div class="grid md:grid-cols-2 gap-8" data-reveal-group>
             
             <!-- 01: Brand Identity & Logo Design  -->
             <div data-category="branding" class="filter-item service-card group glass-panel p-8 rounded-3xl border border-slate-800 hover:border-cyan-500/50 transition-all space-y-4 flex flex-col justify-between reveal-on-scroll hover:-translate-y-1">
@@ -510,7 +510,7 @@
             </div>
           </div>
 
-          <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-8" data-reveal-group>
+          <div class="grid md:grid-cols-2 gap-8" data-reveal-group>
             
             <!-- 11: IT Consulting  -->
             <div data-category="it-solutions" class="filter-item service-card group glass-panel p-8 rounded-3xl border border-slate-800 hover:border-indigo-500/50 transition-all space-y-4 flex flex-col justify-between reveal-on-scroll hover:-translate-y-1">
@@ -845,7 +845,7 @@
           Tell us about your requirements. One partner, every possibility — right here in Thiruvananthapuram.
         </p>
         <div class="pt-4 flex justify-center gap-4">
-          <button onclick="openModal('inquiry-modal')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg text-xs uppercase tracking-wider">
+          <button type="button" onclick="openModal('inquiry-modal')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg text-xs uppercase tracking-wider">
             Request Proposal &rarr;
           </button>
           <a href="contact.html" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-8 py-3.5 rounded-xl border border-slate-700 text-xs uppercase tracking-wider">

@@ -30,7 +30,7 @@ header svg, nav svg, a > div > svg {
 
   --text-primary:     #0F172A;
   --text-secondary:   #334155;
-  --text-muted:       #64748B;
+  --text-muted:       #475569;
   --text-inverse:     #EEF2FF;
 
   --border-color:     #C7D2FE;
@@ -46,7 +46,7 @@ header svg, nav svg, a > div > svg {
   --input-bg:         #FFFFFF;
   --input-text:       #0F172A;
   --input-border:     #C7D2FE;
-  --input-placeholder:#94A3B8;
+  --input-placeholder:#64748B;
 
   --topbar-bg:        #E0E7FF;
   --topbar-border:    #C7D2FE;
@@ -95,7 +95,7 @@ header svg, nav svg, a > div > svg {
   --input-bg:         #1E293B;
   --input-text:       #F1F5F9;
   --input-border:     #334155;
-  --input-placeholder:#64748B;
+  --input-placeholder:#94A3B8;
 
   --topbar-bg:        #0E172A;
   --topbar-border:    rgba(6,182,212,0.2);
@@ -319,6 +319,10 @@ footer strong { color: #FFFFFF !important; }
   color: #4F46E5 !important;
 }
 
+[data-theme="light"] footer em {
+  color: var(--accent) !important;
+}
+
 [data-theme="light"] footer .text-slate-400,
 [data-theme="light"] footer .text-slate-300,
 [data-theme="light"] footer .text-slate-200,
@@ -419,7 +423,9 @@ footer strong { color: #FFFFFF !important; }
 [data-theme="light"] button.text-white,
 [data-theme="light"] a.text-white,
 [data-theme="light"] .bg-gradient-to-r.text-white,
-[data-theme="light"] .bg-cyan-600.text-white { color: #FFFFFF !important; }
+[data-theme="light"] .bg-cyan-600.text-white,
+[data-theme="light"] .bg-indigo-600.text-white,
+[data-theme="light"] .bg-emerald-600.text-white { color: #FFFFFF !important; }
 
 /* High-Contrast Accent Text Colors in Light Mode */
 [data-theme="light"] .text-cyan-400,
@@ -492,6 +498,12 @@ footer strong { color: #FFFFFF !important; }
    11. TEXT GRADIENT
    ---------------------------------------------------------- */
 .text-gradient {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-indigo) 60%, #7C3AED 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+[data-theme="dark"] .text-gradient {
   background: linear-gradient(135deg, var(--accent) 0%, var(--accent-indigo) 60%, #C084FC 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -514,9 +526,6 @@ footer strong { color: #FFFFFF !important; }
 }
 .animate-float { animation: float 5s ease-in-out infinite; }
 
-/* ----------------------------------------------------------
-   14. TYPEWRITER CURSOR
-   ---------------------------------------------------------- */
 /* ----------------------------------------------------------
    14. HERO BACKGROUND CAROUSEL & OPACITY SYSTEM
    ---------------------------------------------------------- */
@@ -630,7 +639,7 @@ footer strong { color: #FFFFFF !important; }
   overflow: visible !important;
 }
 .text-gradient .split-char {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-indigo) 60%, #C084FC 100%);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-indigo) 60%, #7C3AED 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -660,24 +669,8 @@ footer strong { color: #FFFFFF !important; }
   background: var(--bg-surface-2);
 }
 
-@keyframes blink-cursor {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-#typewriter-cursor {
-  animation: blink-cursor 0.7s step-end infinite;
-  font-weight: 300;
-}
-/* gradient portion typed inside the heading */
-.typed-gradient {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-indigo) 60%, #C084FC 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
 /* ----------------------------------------------------------
-   15. SCROLL-TRIGGERED REVEAL ANIMATIONS (ATTICUBE-STYLE)
+   16. SCROLL-TRIGGERED REVEAL ANIMATIONS (ATTICUBE-STYLE)
    ---------------------------------------------------------- */
 .reveal-on-scroll {
   opacity: 0;
@@ -751,84 +744,8 @@ footer strong { color: #FFFFFF !important; }
   }
 }
 
-/* Dashboard Sidebar Navigation Layout & Alignment */
-.dash-tab-btn {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  white-space: nowrap !important;
-}
-
-.dash-tab-btn > span:first-child {
-  display: inline-flex !important;
-  align-items: center !important;
-  min-width: 0 !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-}
-
-.dash-tab-btn > span:last-child {
-  flex-shrink: 0 !important;
-  margin-left: 0.5rem !important;
-}
-
-/* Collapsible Dashboard Sidebar Rules */
-#dashboard-sidebar {
-  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
-}
-
-@media (min-width: 1024px) {
-  #dashboard-sidebar.sidebar-collapsed {
-    width: 5.5rem !important; /* w-22 */
-    padding-left: 0.5rem !important;
-    padding-right: 0.5rem !important;
-    align-items: center !important;
-  }
-
-  #dashboard-sidebar.sidebar-collapsed .sidebar-text,
-  #dashboard-sidebar.sidebar-collapsed .dash-tab-btn > span:last-child,
-  #dashboard-sidebar.sidebar-collapsed .sidebar-header-text,
-  #dashboard-sidebar.sidebar-collapsed .sidebar-profile-info {
-    display: none !important;
-  }
-
-  #dashboard-sidebar.sidebar-collapsed a.group {
-    justify-content: center !important;
-    width: 100% !important;
-  }
-
-  #dashboard-sidebar.sidebar-collapsed .sidebar-profile-card {
-    justify-content: center !important;
-    padding: 0.25rem !important;
-    background: transparent !important;
-    border-color: transparent !important;
-    width: 100% !important;
-  }
-
-  #dashboard-sidebar.sidebar-collapsed .sidebar-profile-card > div:first-child {
-    margin: 0 auto !important;
-  }
-
-  #dashboard-sidebar.sidebar-collapsed .dash-tab-btn {
-    justify-content: center !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    width: 100% !important;
-  }
-
-  #dashboard-sidebar.sidebar-collapsed .dash-tab-btn > span:first-child {
-    justify-content: center !important;
-    width: 100% !important;
-  }
-
-  #dashboard-sidebar.sidebar-collapsed .dash-tab-btn i {
-    margin: 0 auto !important;
-    font-size: 1.15rem !important;
-  }
-}
-
 /* ----------------------------------------------------------
-   16. MOBILE-FIRST RESPONSIVE OPTIMIZATIONS (< 640px)
+   17. MOBILE-FIRST RESPONSIVE OPTIMIZATIONS (< 640px)
    ---------------------------------------------------------- */
 
 /* Drawer Backdrop Overlay */
@@ -918,7 +835,7 @@ footer strong { color: #FFFFFF !important; }
 }
 
 /* ----------------------------------------------------------
-   16. SERVICE CARD GENUINE PHOTO BACKGROUNDS & HIGH-LEGIBILITY TYPOGRAPHY
+   18. SERVICE CARD GENUINE PHOTO BACKGROUNDS & HIGH-LEGIBILITY TYPOGRAPHY
    ---------------------------------------------------------- */
 .service-card {
   position: relative !important;
@@ -1041,82 +958,67 @@ footer strong { color: #FFFFFF !important; }
 }
 
 /* Light Theme Overrides */
-[data-theme="light"] .service-card.glass-panel,
-.light .service-card.glass-panel {
+[data-theme="light"] .service-card.glass-panel {
   background: rgba(255, 255, 255, 0.5) !important;
   border: 1px solid rgba(226, 232, 240, 0.8) !important;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
 }
 
-[data-theme="light"] .service-card-bg,
-.light .service-card-bg {
+[data-theme="light"] .service-card-bg {
   opacity: 0.55;
   filter: saturate(1.2) contrast(1.05);
 }
 
-[data-theme="light"] .service-card:hover .service-card-bg,
-.light .service-card:hover .service-card-bg {
+[data-theme="light"] .service-card:hover .service-card-bg {
   opacity: 0.75;
 }
 
-[data-theme="light"] .service-card-overlay,
-.light .service-card-overlay {
+[data-theme="light"] .service-card-overlay {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.82) 45%, rgba(255, 255, 255, 0.94) 100%);
 }
 
-[data-theme="light"] .service-card:hover .service-card-overlay,
-.light .service-card:hover .service-card-overlay {
+[data-theme="light"] .service-card:hover .service-card-overlay {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.60) 0%, rgba(255, 255, 255, 0.72) 45%, rgba(255, 255, 255, 0.88) 100%);
 }
 
-[data-theme="light"] .service-card h3,
-.light .service-card h3 {
+[data-theme="light"] .service-card h3 {
   color: #0F172A !important;
   text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95), 0 0 2px #FFFFFF !important;
 }
 
-[data-theme="light"] .service-card h4,
-.light .service-card h4 {
+[data-theme="light"] .service-card h4 {
   color: #0284C7 !important;
   text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9) !important;
 }
 
-[data-theme="light"] .service-card p:not(.italic),
-.light .service-card p:not(.italic) {
+[data-theme="light"] .service-card p:not(.italic) {
   color: #1E293B !important;
   font-weight: 600 !important;
   text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9) !important;
 }
 
 [data-theme="light"] .service-card .p-4.bg-slate-900\/80,
-[data-theme="light"] .service-card [class*="bg-slate-900"],
-.light .service-card .p-4.bg-slate-900\/80,
-.light .service-card [class*="bg-slate-900"] {
+[data-theme="light"] .service-card [class*="bg-slate-900"] {
   background-color: rgba(255, 255, 255, 0.94) !important;
   border: 1px solid rgba(2, 132, 199, 0.3) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
 }
 
-[data-theme="light"] .service-card [class*="bg-slate-900"] span,
-.light .service-card [class*="bg-slate-900"] span {
+[data-theme="light"] .service-card [class*="bg-slate-900"] span {
   color: #0369A1 !important;
 }
 
-[data-theme="light"] .service-card [class*="bg-slate-900"] li,
-.light .service-card [class*="bg-slate-900"] li {
+[data-theme="light"] .service-card [class*="bg-slate-900"] li {
   color: #0F172A !important;
   font-weight: 600 !important;
 }
 
-[data-theme="light"] .service-card [class*="bg-slate-900"] li i,
-.light .service-card [class*="bg-slate-900"] li i {
+[data-theme="light"] .service-card [class*="bg-slate-900"] li i {
   color: #0284C7 !important;
 }
 
 [data-theme="light"] .service-card p.italic,
-[data-theme="light"] .service-card [class*="italic"],
-.light .service-card p.italic,
-.light .service-card [class*="italic"] {
+[data-theme="light"] .service-card [class*="italic"] {
   color: #334155 !important;
   font-weight: 600 !important;
   text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9) !important;

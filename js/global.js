@@ -9,7 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
   setActiveNavLink();
   initModals();
   initFilters();
-  initCoworkingCalculator();
   initContactForm();
   initHeroCarousel();
   initLetterReveal();
@@ -186,29 +185,6 @@ function initFilters() {
       });
     });
   });
-}
-
-/* ── CO-WORKING CALCULATOR ───────────────────────────────── */
-function initCoworkingCalculator() {
-  const deskType   = document.getElementById('calc-desk-type');
-  const deskCount  = document.getElementById('calc-desk-count');
-  const duration   = document.getElementById('calc-duration');
-  const totalEl    = document.getElementById('calc-total-price');
-  if (!deskType || !deskCount || !duration || !totalEl) return;
-
-  const rates = { hot_desk: 150, dedicated_desk: 280, private_cabin: 500, server_rack: 450 };
-
-  function calc() {
-    const count    = parseInt(deskCount.value) || 1;
-    const months   = parseInt(duration.value)  || 1;
-    const base     = rates[deskType.value]     || 200;
-    const discount = months >= 12 ? 0.80 : months >= 6 ? 0.90 : 1.0;
-    totalEl.textContent = `$${Math.round(count * base * months * discount).toLocaleString()} USD`;
-  }
-
-  [deskType, deskCount, duration].forEach(el => el.addEventListener('change', calc));
-  deskCount.addEventListener('input', calc);
-  calc();
 }
 
 /* ── CONTACT FORM ────────────────────────────────────────── */

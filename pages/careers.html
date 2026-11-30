@@ -50,7 +50,7 @@
         <button class="theme-toggle-btn w-9 h-9 rounded-lg bg-slate-800/80 border border-slate-700/80 flex items-center justify-center transition-all hover:scale-105" type="button" aria-label="Toggle Theme" title="Toggle Theme">
           <i class="fas fa-sun text-amber-400 text-sm"></i>
         </button>
-        <button onclick="openApplyModal('General / Open Application')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow-md shadow-cyan-500/20 transition-all transform hover:-translate-y-0.5 whitespace-nowrap">
+        <button type="button" onclick="openApplyModal('General / Open Application')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow-md shadow-cyan-500/20 transition-all transform hover:-translate-y-0.5 whitespace-nowrap">
           Apply Now
         </button>
       </div>
@@ -123,7 +123,7 @@
             <a href="#open-roles" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-cyan-500/20 text-xs uppercase tracking-wider transition-all">
               Explore 8 Open Roles &rarr;
             </a>
-            <button onclick="openApplyModal('General / Open Application')" class="bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-semibold px-8 py-3.5 rounded-xl border border-slate-700 text-xs uppercase tracking-wider transition-all">
+            <button type="button" onclick="openApplyModal('General / Open Application')" class="bg-slate-800/90 hover:bg-slate-700 text-slate-200 font-semibold px-8 py-3.5 rounded-xl border border-slate-700 text-xs uppercase tracking-wider transition-all">
               Send Open Application
             </button>
           </div>
@@ -256,19 +256,19 @@
 
         <!-- Department Filter Pills -->
         <div class="flex flex-wrap items-center gap-2.5 mb-10">
-          <button onclick="setDeptFilter('all', this)" class="job-dept-btn active-filter px-4 py-2 rounded-xl text-xs font-bold border border-cyan-500/40 bg-cyan-500/15 text-cyan-300 transition-all">
+          <button type="button" onclick="setDeptFilter('all', this)" class="job-dept-btn active-filter px-4 py-2 rounded-xl text-xs font-bold border border-cyan-500/40 bg-cyan-500/15 text-cyan-300 transition-all">
             All Departments (8)
           </button>
-          <button onclick="setDeptFilter('engineering', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-cyan-500/30 transition-all">
+          <button type="button" onclick="setDeptFilter('engineering', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-cyan-500/30 transition-all">
             <i class="fas fa-code text-cyan-400 mr-1.5"></i>Engineering &amp; Cloud (3)
           </button>
-          <button onclick="setDeptFilter('branding', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-indigo-500/30 transition-all">
+          <button type="button" onclick="setDeptFilter('branding', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-indigo-500/30 transition-all">
             <i class="fas fa-palette text-indigo-400 mr-1.5"></i>Brand &amp; Creative Studio (2)
           </button>
-          <button onclick="setDeptFilter('growth', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-purple-500/30 transition-all">
+          <button type="button" onclick="setDeptFilter('growth', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-purple-500/30 transition-all">
             <i class="fas fa-chart-line text-purple-400 mr-1.5"></i>Digital Growth &amp; SEO (2)
           </button>
-          <button onclick="setDeptFilter('security', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-emerald-500/30 transition-all">
+          <button type="button" onclick="setDeptFilter('security', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-emerald-500/30 transition-all">
             <i class="fas fa-shield-halved text-emerald-400 mr-1.5"></i>Cybersecurity &amp; Support (1)
           </button>
         </div>
@@ -308,7 +308,7 @@
 
             <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
               <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button onclick="openApplyModal('Senior Full-Stack Software Engineer (REQ-ENG-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+              <button type="button" onclick="openApplyModal('Senior Full-Stack Software Engineer (REQ-ENG-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
                 Apply for Role &rarr;
               </button>
             </div>
@@ -346,7 +346,7 @@
 
             <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
               <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button onclick="openApplyModal('Cloud Infrastructure & DevOps Engineer (REQ-ENG-02)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+              <button type="button" onclick="openApplyModal('Cloud Infrastructure & DevOps Engineer (REQ-ENG-02)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
                 Apply for Role &rarr;
               </button>
             </div>
@@ -384,7 +384,7 @@
 
             <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
               <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button onclick="openApplyModal('Mobile Application Developer (REQ-ENG-03)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+              <button type="button" onclick="openApplyModal('Mobile Application Developer (REQ-ENG-03)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
                 Apply for Role &rarr;
               </button>
             </div>
@@ -422,7 +422,7 @@
 
             <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
               <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button onclick="openApplyModal('Senior Brand Identity & UI/UX Designer (REQ-BRD-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+              <button type="button" onclick="openApplyModal('Senior Brand Identity & UI/UX Designer (REQ-BRD-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
                 Apply for Role &rarr;
               </button>
             </div>
@@ -460,7 +460,7 @@
 
             <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
               <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button onclick="openApplyModal('Podcast, Audio & Video Production Specialist (REQ-BRD-02)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+              <button type="button" onclick="openApplyModal('Podcast, Audio & Video Production Specialist (REQ-BRD-02)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
                 Apply for Role &rarr;
               </button>
             </div>
@@ -498,7 +498,7 @@
 
             <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
               <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button onclick="openApplyModal('Executive Personal Branding & Content Strategist (REQ-GRW-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+              <button type="button" onclick="openApplyModal('Executive Personal Branding & Content Strategist (REQ-GRW-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
                 Apply for Role &rarr;
               </button>
             </div>
@@ -536,7 +536,7 @@
 
             <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
               <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button onclick="openApplyModal('SEO & Performance Marketing Specialist (REQ-GRW-02)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+              <button type="button" onclick="openApplyModal('SEO & Performance Marketing Specialist (REQ-GRW-02)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
                 Apply for Role &rarr;
               </button>
             </div>
@@ -574,7 +574,7 @@
 
             <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
               <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button onclick="openApplyModal('Cybersecurity & Managed IT Support Engineer (REQ-SEC-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+              <button type="button" onclick="openApplyModal('Cybersecurity & Managed IT Support Engineer (REQ-SEC-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
                 Apply for Role &rarr;
               </button>
             </div>
@@ -587,7 +587,7 @@
           <i class="fas fa-magnifying-glass text-2xl text-cyan-400 mb-3"></i>
           <h3 class="text-lg font-bold text-white">No exact role matched your filter</h3>
           <p class="text-xs text-slate-400 mt-1 mb-4">We are always looking for exceptional engineers, designers, and marketers.</p>
-          <button onclick="openApplyModal('General / Open Application')" class="px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs">
+          <button type="button" onclick="openApplyModal('General / Open Application')" class="px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs">
             Submit an Open Application
           </button>
         </div>
@@ -650,7 +650,7 @@
             Whether you are an experienced architect, creative director, or an ambitious graduate seeking a fellowship/internship in Thiruvananthapuram, we would love to hear from you.
           </p>
           <div class="pt-4 flex flex-wrap justify-center gap-4">
-            <button onclick="openApplyModal('General / Open Application & Fellowship')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg text-xs uppercase tracking-wider">
+            <button type="button" onclick="openApplyModal('General / Open Application & Fellowship')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg text-xs uppercase tracking-wider">
               Submit Your Profile &rarr;
             </button>
             <a href="mailto:contact@nellystech.in?subject=Career%20Application%20-%20Nellys%20Tech" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-8 py-3.5 rounded-xl border border-slate-700 text-xs uppercase tracking-wider">
@@ -788,12 +788,6 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="career-toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-slate-900 border border-emerald-500/50 text-white text-xs shadow-2xl">
-    <i class="fas fa-circle-check text-emerald-400 text-base"></i>
-    <span id="career-toast-msg">Application received! Our team at Kowdiar HQ will review your profile shortly.</span>
-  </div>
-
   <script src="../js/global.js"></script>
   <script>
     let currentDept = 'all';
@@ -842,27 +836,6 @@
         const m = document.getElementById('apply-modal');
         if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
       }
-    }
-
-    function submitCareerApplication(e) {
-      e.preventDefault();
-      const role = document.getElementById('apply-role-input').value;
-      const name = document.getElementById('apply-name').value;
-      if (typeof closeModal === 'function') {
-        closeModal('apply-modal');
-      }
-      const toast = document.getElementById('career-toast');
-      const msg   = document.getElementById('career-toast-msg');
-      if (toast && msg) {
-        msg.textContent = `Thank you, ${name}! Your application for "${role}" has been logged with Nellys Tech HR.`;
-        toast.classList.remove('hidden');
-        toast.classList.add('flex');
-        setTimeout(() => {
-          toast.classList.add('hidden');
-          toast.classList.remove('flex');
-        }, 4500);
-      }
-      e.target.reset();
     }
   </script>
 </body>
