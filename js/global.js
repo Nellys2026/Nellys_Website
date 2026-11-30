@@ -223,6 +223,7 @@ function initFilters() {
 /* ── CONTACT FORM ────────────────────────────────────────── */
 function initContactForm() {
   document.querySelectorAll('form').forEach(form => {
+    if (form.dataset.apiHandled === 'true') return;
     form.addEventListener('submit', e => {
       e.preventDefault();
       const formName = form.dataset.formName || 'Website Inquiry';
