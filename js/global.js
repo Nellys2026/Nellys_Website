@@ -216,7 +216,21 @@ function initContactForm() {
   document.querySelectorAll('form').forEach(form => {
     form.addEventListener('submit', e => {
       e.preventDefault();
-      showToast(`Thank you! Your ${form.dataset.formName || 'Inquiry'} was received. We'll be in touch shortly.`, 'success');
+      const formName = form.dataset.formName || 'Website Inquiry';
+      const lines = [];
+      form.querySelectorAll('input, select, textarea').forEach(el => {
+        if (el.type === 'submit' || el.type === 'button' || el.type === 'file') return;
+        const val = (el.value || '').trim();
+        if (!val) return;
+        const label = el.name || el.id || el.placeholder || 'Field';
+        lines.push(`${label}: ${val}`);
+      });
+
+      const subject = encodeURIComponent(`[Nellys Tech] ${formName}`);
+      const body = encodeURIComponent(lines.join('\n') || 'Hello Nellys Tech team,');
+      window.location.href = `mailto:contact@nellystech.in?subject=${subject}&body=${body}`;
+
+      showToast(`Opening your email client to send ${formName} to contact@nellystech.in.`, 'info');
       form.reset();
       const modal = form.closest('.modal-overlay');
       if (modal) closeModal(modal.id);

@@ -151,7 +151,7 @@ body.modal-open {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  color: var(--text-primary) !important;
+  color: var(--text-primary);
 }
 
 p, li, label, span, address {
@@ -413,9 +413,13 @@ footer strong { color: #FFFFFF !important; }
   color: var(--text-muted) !important;
 }
 
-.text-white { color: var(--text-primary) !important; }
+.text-white { color: var(--text-primary); }
 [data-theme="dark"] .text-white { color: #FFFFFF !important; }
 [data-theme="light"] .text-white { color: #0F172A !important; }
+[data-theme="light"] button.text-white,
+[data-theme="light"] a.text-white,
+[data-theme="light"] .bg-gradient-to-r.text-white,
+[data-theme="light"] .bg-cyan-600.text-white { color: #FFFFFF !important; }
 
 /* High-Contrast Accent Text Colors in Light Mode */
 [data-theme="light"] .text-cyan-400,
