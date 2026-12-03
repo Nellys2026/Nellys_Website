@@ -1,0 +1,155 @@
+[
+  {
+    "title": "Senior Full-Stack Software Engineer",
+    "reference": "REQ-ENG-01",
+    "department": "engineering",
+    "employment_type": "Full-Time",
+    "location": "Kowdiar, Thiruvananthapuram (Hybrid)",
+    "experience": "3–6+ Years",
+    "summary": "Architect and deliver custom enterprise web platforms, SaaS portals, ERP modules, and API integrations for clients under Pillar II (Services 12, 13 & 14).",
+    "skills": [
+      "React / Next.js",
+      "Node.js / Python",
+      "PostgreSQL",
+      "REST & GraphQL APIs"
+    ],
+    "status": "Actively Interviewing",
+    "published": true
+  },
+  {
+    "title": "Cloud Infrastructure & DevOps Engineer",
+    "reference": "REQ-ENG-02",
+    "department": "engineering",
+    "employment_type": "Full-Time",
+    "location": "Kowdiar, Thiruvananthapuram (Hybrid)",
+    "experience": "3–5+ Years",
+    "summary": "Lead cloud migrations, CI/CD automation, high-availability database clusters, and containerized deployments across AWS, Azure, and GCP (Services 18 & 19).",
+    "skills": [
+      "AWS / GCP",
+      "Docker & Kubernetes",
+      "Terraform / CI-CD",
+      "Linux & Observability"
+    ],
+    "status": "Actively Interviewing",
+    "published": true
+  },
+  {
+    "title": "Mobile Application Developer (Flutter / React Native)",
+    "reference": "REQ-ENG-03",
+    "department": "engineering",
+    "employment_type": "Full-Time",
+    "location": "Kowdiar, Thiruvananthapuram",
+    "experience": "2–4+ Years",
+    "summary": "Build smooth, high-performance iOS and Android applications from concept and UI polish through App Store / Play Store deployment (Service 13).",
+    "skills": [
+      "Flutter / Dart",
+      "React Native",
+      "iOS & Android Release",
+      "Push & Offline Sync"
+    ],
+    "status": "Actively Interviewing",
+    "published": true
+  },
+  {
+    "title": "Senior Brand Identity & UI/UX Designer",
+    "reference": "REQ-BRD-01",
+    "department": "branding",
+    "employment_type": "Full-Time",
+    "location": "Kowdiar, Thiruvananthapuram (On-Site)",
+    "experience": "2–5+ Years",
+    "summary": "Craft distinctive brand identities, visual style guides, executive presentation decks, and high-converting web/mobile design systems (Services 01 & 07).",
+    "skills": [
+      "Figma & Design Systems",
+      "Adobe Creative Suite",
+      "Brand Guidelines",
+      "Web & Mobile UI"
+    ],
+    "status": "Actively Interviewing",
+    "published": true
+  },
+  {
+    "title": "Podcast, Audio & Video Production Specialist",
+    "reference": "REQ-BRD-02",
+    "department": "branding",
+    "employment_type": "Full-Time",
+    "location": "Kowdiar Studio, Thiruvananthapuram",
+    "experience": "2–4+ Years",
+    "summary": "Direct multi-camera podcast sessions, corporate brand films, sound mixing, colour grading, and short-form social video clips for executives (Services 06 & 07).",
+    "skills": [
+      "Premiere Pro / DaVinci",
+      "Multi-Cam & Studio Lighting",
+      "Audio Mastering",
+      "Motion Graphics"
+    ],
+    "status": "Actively Interviewing",
+    "published": true
+  },
+  {
+    "title": "Executive Personal Branding & Content Strategist",
+    "reference": "REQ-GRW-01",
+    "department": "growth",
+    "employment_type": "Full-Time",
+    "location": "Kowdiar, Thiruvananthapuram (Hybrid)",
+    "experience": "2–5+ Years",
+    "summary": "Shape thought-leadership narratives, LinkedIn executive positioning, PR articles, and high-authority copywriting for founders and business leaders (Services 04, 05, 06 & 08).",
+    "skills": [
+      "Executive Ghostwriting",
+      "LinkedIn & PR Strategy",
+      "Editorial Calendars",
+      "ORM"
+    ],
+    "status": "Actively Interviewing",
+    "published": true
+  },
+  {
+    "title": "SEO & Performance Marketing Specialist",
+    "reference": "REQ-GRW-02",
+    "department": "growth",
+    "employment_type": "Full-Time",
+    "location": "Kowdiar, Thiruvananthapuram (Hybrid)",
+    "experience": "3–5+ Years",
+    "summary": "Drive technical SEO, local & global search rankings, Google/Meta/LinkedIn paid acquisition funnels, and ROI analytics (Services 02, 03 & 09).",
+    "skills": [
+      "Technical & On-Page SEO",
+      "Google & Meta Ads",
+      "GA4 & Conversion Funnels",
+      "B2B Lead Gen"
+    ],
+    "status": "Actively Interviewing",
+    "published": true
+  },
+  {
+    "title": "Cybersecurity & Managed IT Support Engineer",
+    "reference": "REQ-SEC-01",
+    "department": "security",
+    "employment_type": "Full-Time",
+    "location": "Kowdiar, Thiruvananthapuram (On-Site)",
+    "experience": "2–5+ Years",
+    "summary": "Maintain our \"Security by Default\" promise through vulnerability assessments, endpoint hardening, backup verification, and proactive 24/7 client systems support (Services 18 & 20).",
+    "skills": [
+      "VAPT & Network Security",
+      "Zero-Trust & IAM",
+      "Server Monitoring",
+      "Incident Response"
+    ],
+    "status": "Actively Interviewing",
+    "published": true
+  },
+  {
+    "title": "Priji ",
+    "reference": "REQ-SEC-09",
+    "department": "security",
+    "employment_type": "Full-Time",
+    "location": "Kowdiar, Thiruvananthapuram (On-Site)",
+    "experience": "2–5+ Years",
+    "summary": "Maintain our \"Security by Default\" promise through vulnerability assessments, endpoint hardening, backup verification, and proactive 24/7 client systems support (Services 18 & 20).",
+    "skills": [
+      "VAPT & Network Security",
+      "Zero-Trust & IAM",
+      "Server Monitoring",
+      "Incident Response"
+    ],
+    "status": "Actively Interviewing",
+    "published": true
+  }
+]

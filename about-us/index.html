@@ -11,8 +11,9 @@
   <!-- Tailwind CSS (Local bundle with CDN fallback) -->
   <script src="../tailwind.cdn.js"></script>
   <!-- FontAwesome CDN -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <!-- Custom Stylesheet -->
+  <script>try{var t=localStorage.getItem("nellys_theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <link rel="stylesheet" href="../css/global.css">
   <script>
     tailwind.config = {
@@ -25,12 +26,12 @@
       }
     }
   </script>
-  <link rel="canonical" href="https://nellystech.in/pages/about.html">
+  <link rel="canonical" href="https://nellystech.in/about-us/">
   <meta property="og:site_name" content="Nellys Tech Pvt. Ltd.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="About Us — Nellys Tech PVT. LTD. | Enterprise Technology & Digital Branding">
   <meta property="og:description" content="About Nellys Tech Pvt. Ltd. in Thiruvananthapuram, Kerala — uniting Digital Branding and 360° IT & Business Solutions under one team.">
-  <meta property="og:url" content="https://nellystech.in/pages/about.html">
+  <meta property="og:url" content="https://nellystech.in/about-us/">
   <meta name="twitter:card" content="summary">
 </head>
 <body class="min-h-screen flex flex-col antialiased">
@@ -41,7 +42,7 @@
     <div class="max-w-7xl mx-auto flex items-center justify-center gap-3 text-center flex-wrap">
       <span class="top-announcement-badge font-bold px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider shrink-0">Company Profile</span>
       <span class="font-medium">Technology that runs your business. Visibility that grows it.</span>
-      <a href="contact.html" class="font-semibold hover:underline flex items-center gap-1 shrink-0">
+      <a href="../contact/" class="font-semibold hover:underline flex items-center gap-1 shrink-0">
         Contact Kowdiar Office &rarr;
       </a>
     </div>
@@ -52,7 +53,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       
       <!-- LOGO & BRAND NAME -->
-      <a href="../index.html" class="flex items-center gap-3 shrink-0 group">
+      <a href="../" class="flex items-center gap-3 shrink-0 group">
         <img src="../nellys-logo.svg" alt="Nellys Tech Logo" class="h-9 w-auto group-hover:scale-105 transition-transform">
         <div class="flex flex-col">
           <span class="text-lg font-bold tracking-tight text-white leading-none">
@@ -64,12 +65,12 @@
 
       <!-- DESKTOP NAV LINKS -->
       <nav class="hidden xl:flex items-center space-x-6 text-sm font-medium text-slate-300">
-        <a href="../index.html" class="nav-link hover:text-white transition-colors">Home</a>
-        <a href="about.html" class="nav-link hover:text-white transition-colors">About Us</a>
-        <a href="services.html" class="nav-link hover:text-white transition-colors">Services</a>
-        <a href="leadership.html" class="nav-link hover:text-white transition-colors">Team</a>
-        <a href="careers.html" class="nav-link hover:text-white transition-colors">Careers</a>
-        <a href="contact.html" class="nav-link hover:text-white transition-colors">Contact</a>
+        <a href="../" class="nav-link hover:text-white transition-colors">Home</a>
+        <a href="../about-us/" class="nav-link hover:text-white transition-colors">About Us</a>
+        <a href="../services/" class="nav-link hover:text-white transition-colors">Services</a>
+        <a href="../team/" class="nav-link hover:text-white transition-colors">Team</a>
+        <a href="../careers/" class="nav-link hover:text-white transition-colors">Careers</a>
+        <a href="../contact/" class="nav-link hover:text-white transition-colors">Contact</a>
       </nav>
 
       <!-- RIGHT ACTIONS -->
@@ -109,12 +110,12 @@
         </button>
       </div>
       <nav class="mt-6 flex flex-col space-y-4 font-medium text-slate-300">
-        <a href="../index.html" class="hover:text-cyan-400 py-1 transition-colors">Home</a>
-        <a href="about.html" class="hover:text-cyan-400 py-1 transition-colors">About Us</a>
-        <a href="services.html" class="hover:text-cyan-400 py-1 transition-colors">Services</a>
-        <a href="leadership.html" class="hover:text-cyan-400 py-1 transition-colors">Team</a>
-        <a href="careers.html" class="hover:text-cyan-400 py-1 transition-colors">Careers</a>
-        <a href="contact.html" class="hover:text-cyan-400 py-1 transition-colors">Contact Us</a>
+        <a href="../" class="hover:text-cyan-400 py-1 transition-colors">Home</a>
+        <a href="../about-us/" class="hover:text-cyan-400 py-1 transition-colors">About Us</a>
+        <a href="../services/" class="hover:text-cyan-400 py-1 transition-colors">Services</a>
+        <a href="../team/" class="hover:text-cyan-400 py-1 transition-colors">Team</a>
+        <a href="../careers/" class="hover:text-cyan-400 py-1 transition-colors">Careers</a>
+        <a href="../contact/" class="hover:text-cyan-400 py-1 transition-colors">Contact Us</a>
       </nav>
     </div>
   </div>
@@ -153,7 +154,7 @@
           <button type="button" onclick="openModal('inquiry-modal')" class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-cyan-500/20 text-xs uppercase tracking-wider transition-all transform hover:-translate-y-0.5">
             Schedule Strategy Call &rarr;
           </button>
-          <a href="services.html" class="hero-btn-secondary font-semibold px-7 py-3.5 rounded-xl text-xs uppercase tracking-wider transition-all transform hover:-translate-y-0.5">
+          <a href="../services/" class="hero-btn-secondary font-semibold px-7 py-3.5 rounded-xl text-xs uppercase tracking-wider transition-all transform hover:-translate-y-0.5">
             Explore 20 Services
           </a>
         </div>
@@ -711,7 +712,7 @@
               <button type="button" onclick="openModal('inquiry-modal')" class="w-full bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold py-3.5 px-6 rounded-xl text-center text-xs uppercase tracking-wider shadow-lg shadow-cyan-500/20 transition-all">
                 Schedule Headquarters Visit &rarr;
               </button>
-              <a href="contact.html" class="w-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold py-3.5 px-6 rounded-xl text-center text-xs uppercase tracking-wider transition-colors">
+              <a href="../contact/" class="w-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold py-3.5 px-6 rounded-xl text-center text-xs uppercase tracking-wider transition-colors">
                 Open Contact Page
               </a>
             </div>
@@ -774,11 +775,11 @@
         <div class="space-y-3 reveal-on-scroll reveal-delay-2">
           <h4 class="text-xs font-bold text-white uppercase tracking-wider">Navigation</h4>
           <ul class="space-y-2 text-xs text-slate-200">
-            <li><a href="../index.html" class="hover:text-cyan-400 transition-colors">Home</a></li>
-            <li><a href="about.html" class="hover:text-cyan-400 transition-colors">About Us</a></li>
-            <li><a href="services.html" class="hover:text-cyan-400 transition-colors">Services</a></li>
-            <li><a href="leadership.html" class="hover:text-cyan-400 transition-colors">Team</a></li>
-            <li><a href="careers.html" class="hover:text-cyan-400 transition-colors">Careers</a></li>
+            <li><a href="../" class="hover:text-cyan-400 transition-colors">Home</a></li>
+            <li><a href="../about-us/" class="hover:text-cyan-400 transition-colors">About Us</a></li>
+            <li><a href="../services/" class="hover:text-cyan-400 transition-colors">Services</a></li>
+            <li><a href="../team/" class="hover:text-cyan-400 transition-colors">Team</a></li>
+            <li><a href="../careers/" class="hover:text-cyan-400 transition-colors">Careers</a></li>
           </ul>
         </div>
 
@@ -786,9 +787,9 @@
         <div class="space-y-3 reveal-on-scroll reveal-delay-3">
           <h4 class="text-xs font-bold text-white uppercase tracking-wider">Two Strengths</h4>
           <ul class="space-y-2 text-xs text-slate-200">
-            <li><a href="services.html#branding" class="hover:text-cyan-400 transition-colors">Digital Branding </a></li>
-            <li><a href="services.html#tech" class="hover:text-cyan-400 transition-colors">IT & Business </a></li>
-            <li><a href="contact.html" class="hover:text-cyan-400 transition-colors">Contact Kowdiar HQ</a></li>
+            <li><a href="../services/#branding" class="hover:text-cyan-400 transition-colors">Digital Branding </a></li>
+            <li><a href="../services/#tech" class="hover:text-cyan-400 transition-colors">IT & Business </a></li>
+            <li><a href="../contact/" class="hover:text-cyan-400 transition-colors">Contact Kowdiar HQ</a></li>
           </ul>
         </div>
 
@@ -808,9 +809,9 @@
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
         <p>&copy; 2026 Nellys Tech Private Limited. All Rights Reserved.</p>
         <div class="flex space-x-6 text-slate-400">
-          <a href="privacy.html" class="hover:text-cyan-400">Privacy Policy</a>
-          <a href="terms.html" class="hover:text-cyan-400">Terms of Service</a>
-          <a href="contact.html" class="hover:text-cyan-400">Kowdiar HQ</a>
+          <a href="../privacy/" class="hover:text-cyan-400">Privacy Policy</a>
+          <a href="../terms/" class="hover:text-cyan-400">Terms of Service</a>
+          <a href="../contact/" class="hover:text-cyan-400">Kowdiar HQ</a>
         </div>
       </div>
     </div>

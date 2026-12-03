@@ -8,14 +8,15 @@
   <meta name="description" content="Explore software engineering, cloud DevOps, cybersecurity, and digital branding careers at Nellys Tech Pvt. Ltd. in Thiruvananthapuram.">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script src="../tailwind.cdn.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <script>try{var t=localStorage.getItem("nellys_theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <link rel="stylesheet" href="../css/global.css">
-  <link rel="canonical" href="https://nellystech.in/pages/careers.html">
+  <link rel="canonical" href="https://nellystech.in/careers/">
   <meta property="og:site_name" content="Nellys Tech Pvt. Ltd.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Careers & Talent Portal - Nellys Tech Pvt. Ltd.">
   <meta property="og:description" content="Explore software engineering, cloud DevOps, cybersecurity, and digital branding careers at Nellys Tech Pvt. Ltd. in Thiruvananthapuram.">
-  <meta property="og:url" content="https://nellystech.in/pages/careers.html">
+  <meta property="og:url" content="https://nellystech.in/careers/">
   <meta name="twitter:card" content="summary">
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white">
@@ -33,7 +34,7 @@
   <!-- NAVIGATION BAR -->
   <header class="sticky top-0 z-40 bg-[#0B0F19]/90 backdrop-blur-md border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="../index.html" class="flex items-center gap-3 shrink-0 group">
+      <a href="../" class="flex items-center gap-3 shrink-0 group">
         <img src="../nellys-logo.svg" alt="Nellys Tech Logo" class="h-9 w-auto group-hover:scale-105 transition-transform">
         <div class="flex flex-col">
           <span class="text-lg font-bold tracking-tight text-white leading-none">Nellys <span class="text-cyan-400">Tech</span></span>
@@ -42,12 +43,12 @@
       </a>
 
       <nav class="hidden xl:flex items-center space-x-6 text-sm font-medium text-slate-300">
-        <a href="../index.html" class="nav-link hover:text-white transition-colors">Home</a>
-        <a href="about.html" class="nav-link hover:text-white transition-colors">About Us</a>
-        <a href="services.html" class="nav-link hover:text-white transition-colors">Services</a>
-        <a href="leadership.html" class="nav-link hover:text-white transition-colors">Team</a>
-        <a href="careers.html" class="nav-link active font-semibold hover:text-white transition-colors">Careers</a>
-        <a href="contact.html" class="nav-link hover:text-white transition-colors">Contact</a>
+        <a href="../" class="nav-link hover:text-white transition-colors">Home</a>
+        <a href="../about-us/" class="nav-link hover:text-white transition-colors">About Us</a>
+        <a href="../services/" class="nav-link hover:text-white transition-colors">Services</a>
+        <a href="../team/" class="nav-link hover:text-white transition-colors">Team</a>
+        <a href="../careers/" class="nav-link active font-semibold hover:text-white transition-colors">Careers</a>
+        <a href="../contact/" class="nav-link hover:text-white transition-colors">Contact</a>
       </nav>
 
       <div class="hidden sm:flex items-center gap-3 shrink-0">
@@ -81,12 +82,12 @@
         <button type="button" id="close-drawer-btn" aria-label="Close navigation menu" class="text-slate-400 hover:text-white text-xl"><i class="fas fa-xmark"></i></button>
       </div>
       <nav class="mt-6 flex flex-col space-y-4 font-medium text-slate-300">
-        <a href="../index.html" class="hover:text-cyan-400 py-1 transition-colors">Home</a>
-        <a href="about.html" class="hover:text-cyan-400 py-1 transition-colors">About Us</a>
-        <a href="services.html" class="hover:text-cyan-400 py-1 transition-colors">Services</a>
-        <a href="leadership.html" class="hover:text-cyan-400 py-1 transition-colors">Team</a>
-        <a href="careers.html" class="text-cyan-400 font-bold py-1 transition-colors">Careers</a>
-        <a href="contact.html" class="hover:text-cyan-400 py-1 transition-colors">Contact Us</a>
+        <a href="../" class="hover:text-cyan-400 py-1 transition-colors">Home</a>
+        <a href="../about-us/" class="hover:text-cyan-400 py-1 transition-colors">About Us</a>
+        <a href="../services/" class="hover:text-cyan-400 py-1 transition-colors">Services</a>
+        <a href="../team/" class="hover:text-cyan-400 py-1 transition-colors">Team</a>
+        <a href="../careers/" class="text-cyan-400 font-bold py-1 transition-colors">Careers</a>
+        <a href="../contact/" class="hover:text-cyan-400 py-1 transition-colors">Contact Us</a>
       </nav>
     </div>
   </div>
@@ -144,7 +145,7 @@
             <span class="text-xs text-slate-300 font-medium">Core Capabilities</span>
           </div>
           <div class="glass-panel p-4 rounded-2xl text-center">
-            <span class="text-2xl sm:text-3xl font-extrabold text-emerald-400 block">8</span>
+            <span class="text-2xl sm:text-3xl font-extrabold text-emerald-400 block" data-jobs-count>&mdash;</span>
             <span class="text-xs text-slate-300 font-medium">Active Openings</span>
           </div>
           <div class="glass-panel p-4 rounded-2xl text-center">
@@ -260,331 +261,38 @@
 
         <!-- Department Filter Pills -->
         <div class="flex flex-wrap items-center gap-2.5 mb-10">
-          <button type="button" onclick="setDeptFilter('all', this)" class="job-dept-btn active-filter px-4 py-2 rounded-xl text-xs font-bold border border-cyan-500/40 bg-cyan-500/15 text-cyan-300 transition-all">
-            All Departments (8)
+          <button type="button" onclick="setDeptFilter('all', this)" data-dept-btn="all" class="job-dept-btn active-filter px-4 py-2 rounded-xl text-xs font-bold border border-cyan-500/40 bg-cyan-500/15 text-cyan-300 transition-all">
+            All Departments <span data-dept-count="all"></span>
           </button>
-          <button type="button" onclick="setDeptFilter('engineering', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-cyan-500/30 transition-all">
-            <i class="fas fa-code text-cyan-400 mr-1.5"></i>Engineering &amp; Cloud (3)
+          <button type="button" onclick="setDeptFilter('engineering', this)" data-dept-btn="engineering" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-cyan-500/30 transition-all">
+            <i class="fas fa-code text-cyan-400 mr-1.5"></i>Engineering &amp; Cloud <span data-dept-count="engineering"></span>
           </button>
-          <button type="button" onclick="setDeptFilter('branding', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-indigo-500/30 transition-all">
-            <i class="fas fa-palette text-indigo-400 mr-1.5"></i>Brand &amp; Creative Studio (2)
+          <button type="button" onclick="setDeptFilter('branding', this)" data-dept-btn="branding" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-indigo-500/30 transition-all">
+            <i class="fas fa-palette text-indigo-400 mr-1.5"></i>Brand &amp; Creative Studio <span data-dept-count="branding"></span>
           </button>
-          <button type="button" onclick="setDeptFilter('growth', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-purple-500/30 transition-all">
-            <i class="fas fa-chart-line text-purple-400 mr-1.5"></i>Digital Growth &amp; SEO (2)
+          <button type="button" onclick="setDeptFilter('growth', this)" data-dept-btn="growth" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-purple-500/30 transition-all">
+            <i class="fas fa-chart-line text-purple-400 mr-1.5"></i>Digital Growth &amp; SEO <span data-dept-count="growth"></span>
           </button>
-          <button type="button" onclick="setDeptFilter('security', this)" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-emerald-500/30 transition-all">
-            <i class="fas fa-shield-halved text-emerald-400 mr-1.5"></i>Cybersecurity &amp; Support (1)
+          <button type="button" onclick="setDeptFilter('security', this)" data-dept-btn="security" class="job-dept-btn px-4 py-2 rounded-xl text-xs font-semibold border border-slate-800 bg-slate-900/80 text-slate-300 hover:border-emerald-500/30 transition-all">
+            <i class="fas fa-shield-halved text-emerald-400 mr-1.5"></i>Cybersecurity &amp; Support <span data-dept-count="security"></span>
           </button>
         </div>
 
-        <!-- Job Cards Grid -->
-        <div id="jobs-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-          <!-- JOB 1: Senior Full-Stack Engineer -->
-          <article data-dept="engineering" class="job-card glass-panel p-6 sm:p-7 rounded-3xl border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between gap-5">
-            <div class="space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                  <i class="fas fa-code mr-1"></i> Engineering &amp; Cloud
-                </span>
-                <span class="text-xs font-mono text-slate-400">REQ-ENG-01 &bull; Full-Time</span>
-              </div>
-
-              <div>
-                <h3 class="text-xl font-extrabold text-white">Senior Full-Stack Software Engineer</h3>
-                <p class="text-xs text-slate-400 mt-1">
-                  <i class="fas fa-location-dot text-cyan-400 mr-1"></i> Kowdiar, Thiruvananthapuram (Hybrid) &nbsp;&bull;&nbsp;
-                  <i class="fas fa-briefcase text-indigo-400 mr-1"></i> 3–6+ Years Experience
-                </p>
-              </div>
-
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Architect and deliver custom enterprise web platforms, SaaS portals, ERP modules, and API integrations for clients under Pillar II (Services 12, 13 &amp; 14).
-              </p>
-
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">React / Next.js</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Node.js / Python</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">PostgreSQL</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">REST &amp; GraphQL APIs</span>
-              </div>
-            </div>
-
-            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
-              <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button type="button" onclick="openApplyModal('Senior Full-Stack Software Engineer (REQ-ENG-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
-                Apply for Role &rarr;
-              </button>
-            </div>
-          </article>
-
-          <!-- JOB 2: Cloud & DevOps Architect -->
-          <article data-dept="engineering" class="job-card glass-panel p-6 sm:p-7 rounded-3xl border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between gap-5">
-            <div class="space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                  <i class="fas fa-cloud mr-1"></i> Engineering &amp; Cloud
-                </span>
-                <span class="text-xs font-mono text-slate-400">REQ-ENG-02 &bull; Full-Time</span>
-              </div>
-
-              <div>
-                <h3 class="text-xl font-extrabold text-white">Cloud Infrastructure &amp; DevOps Engineer</h3>
-                <p class="text-xs text-slate-400 mt-1">
-                  <i class="fas fa-location-dot text-cyan-400 mr-1"></i> Kowdiar, Thiruvananthapuram (Hybrid) &nbsp;&bull;&nbsp;
-                  <i class="fas fa-briefcase text-indigo-400 mr-1"></i> 3–5+ Years Experience
-                </p>
-              </div>
-
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Lead cloud migrations, CI/CD automation, high-availability database clusters, and containerized deployments across AWS, Azure, and GCP (Services 18 &amp; 19).
-              </p>
-
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">AWS / GCP</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Docker &amp; Kubernetes</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Terraform / CI-CD</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Linux &amp; Observability</span>
-              </div>
-            </div>
-
-            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
-              <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button type="button" onclick="openApplyModal('Cloud Infrastructure & DevOps Engineer (REQ-ENG-02)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
-                Apply for Role &rarr;
-              </button>
-            </div>
-          </article>
-
-          <!-- JOB 3: Mobile App Developer -->
-          <article data-dept="engineering" class="job-card glass-panel p-6 sm:p-7 rounded-3xl border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between gap-5">
-            <div class="space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                  <i class="fas fa-mobile-screen-button mr-1"></i> Engineering &amp; Cloud
-                </span>
-                <span class="text-xs font-mono text-slate-400">REQ-ENG-03 &bull; Full-Time</span>
-              </div>
-
-              <div>
-                <h3 class="text-xl font-extrabold text-white">Mobile Application Developer (Flutter / React Native)</h3>
-                <p class="text-xs text-slate-400 mt-1">
-                  <i class="fas fa-location-dot text-cyan-400 mr-1"></i> Kowdiar, Thiruvananthapuram &nbsp;&bull;&nbsp;
-                  <i class="fas fa-briefcase text-indigo-400 mr-1"></i> 2–4+ Years Experience
-                </p>
-              </div>
-
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Build smooth, high-performance iOS and Android applications from concept and UI polish through App Store / Play Store deployment (Service 13).
-              </p>
-
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Flutter / Dart</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">React Native</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">iOS &amp; Android Release</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Push &amp; Offline Sync</span>
-              </div>
-            </div>
-
-            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
-              <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button type="button" onclick="openApplyModal('Mobile Application Developer (REQ-ENG-03)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
-                Apply for Role &rarr;
-              </button>
-            </div>
-          </article>
-
-          <!-- JOB 4: Brand Identity & UI/UX Designer -->
-          <article data-dept="branding" class="job-card glass-panel p-6 sm:p-7 rounded-3xl border border-slate-800 hover:border-indigo-500/40 transition-all flex flex-col justify-between gap-5">
-            <div class="space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                  <i class="fas fa-palette mr-1"></i> Brand &amp; Creative Studio
-                </span>
-                <span class="text-xs font-mono text-slate-400">REQ-BRD-01 &bull; Full-Time</span>
-              </div>
-
-              <div>
-                <h3 class="text-xl font-extrabold text-white">Senior Brand Identity &amp; UI/UX Designer</h3>
-                <p class="text-xs text-slate-400 mt-1">
-                  <i class="fas fa-location-dot text-cyan-400 mr-1"></i> Kowdiar, Thiruvananthapuram (On-Site) &nbsp;&bull;&nbsp;
-                  <i class="fas fa-briefcase text-indigo-400 mr-1"></i> 2–5+ Years Experience
-                </p>
-              </div>
-
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Craft distinctive brand identities, visual style guides, executive presentation decks, and high-converting web/mobile design systems (Services 01 &amp; 07).
-              </p>
-
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Figma &amp; Design Systems</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Adobe Creative Suite</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Brand Guidelines</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Web &amp; Mobile UI</span>
-              </div>
-            </div>
-
-            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
-              <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button type="button" onclick="openApplyModal('Senior Brand Identity & UI/UX Designer (REQ-BRD-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
-                Apply for Role &rarr;
-              </button>
-            </div>
-          </article>
-
-          <!-- JOB 5: Podcast & Video Production Specialist -->
-          <article data-dept="branding" class="job-card glass-panel p-6 sm:p-7 rounded-3xl border border-slate-800 hover:border-indigo-500/40 transition-all flex flex-col justify-between gap-5">
-            <div class="space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                  <i class="fas fa-microphone-lines mr-1"></i> Brand &amp; Creative Studio
-                </span>
-                <span class="text-xs font-mono text-slate-400">REQ-BRD-02 &bull; Full-Time</span>
-              </div>
-
-              <div>
-                <h3 class="text-xl font-extrabold text-white">Podcast, Audio &amp; Video Production Specialist</h3>
-                <p class="text-xs text-slate-400 mt-1">
-                  <i class="fas fa-location-dot text-cyan-400 mr-1"></i> Kowdiar Studio, Thiruvananthapuram &nbsp;&bull;&nbsp;
-                  <i class="fas fa-briefcase text-indigo-400 mr-1"></i> 2–4+ Years Experience
-                </p>
-              </div>
-
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Direct multi-camera podcast sessions, corporate brand films, sound mixing, colour grading, and short-form social video clips for executives (Services 06 &amp; 07).
-              </p>
-
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Premiere Pro / DaVinci</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Multi-Cam &amp; Studio Lighting</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Audio Mastering</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Motion Graphics</span>
-              </div>
-            </div>
-
-            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
-              <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button type="button" onclick="openApplyModal('Podcast, Audio & Video Production Specialist (REQ-BRD-02)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
-                Apply for Role &rarr;
-              </button>
-            </div>
-          </article>
-
-          <!-- JOB 6: Executive Personal Branding & Content Strategist -->
-          <article data-dept="growth" class="job-card glass-panel p-6 sm:p-7 rounded-3xl border border-slate-800 hover:border-purple-500/40 transition-all flex flex-col justify-between gap-5">
-            <div class="space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-purple-500/10 text-purple-400 border border-purple-500/20">
-                  <i class="fas fa-pen-nib mr-1"></i> Digital Growth &amp; PR
-                </span>
-                <span class="text-xs font-mono text-slate-400">REQ-GRW-01 &bull; Full-Time</span>
-              </div>
-
-              <div>
-                <h3 class="text-xl font-extrabold text-white">Executive Personal Branding &amp; Content Strategist</h3>
-                <p class="text-xs text-slate-400 mt-1">
-                  <i class="fas fa-location-dot text-cyan-400 mr-1"></i> Kowdiar, Thiruvananthapuram (Hybrid) &nbsp;&bull;&nbsp;
-                  <i class="fas fa-briefcase text-indigo-400 mr-1"></i> 2–5+ Years Experience
-                </p>
-              </div>
-
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Shape thought-leadership narratives, LinkedIn executive positioning, PR articles, and high-authority copywriting for founders and business leaders (Services 04, 05, 06 &amp; 08).
-              </p>
-
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Executive Ghostwriting</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">LinkedIn &amp; PR Strategy</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Editorial Calendars</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">ORM</span>
-              </div>
-            </div>
-
-            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
-              <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button type="button" onclick="openApplyModal('Executive Personal Branding & Content Strategist (REQ-GRW-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
-                Apply for Role &rarr;
-              </button>
-            </div>
-          </article>
-
-          <!-- JOB 7: SEO & Performance Marketing Lead -->
-          <article data-dept="growth" class="job-card glass-panel p-6 sm:p-7 rounded-3xl border border-slate-800 hover:border-purple-500/40 transition-all flex flex-col justify-between gap-5">
-            <div class="space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-purple-500/10 text-purple-400 border border-purple-500/20">
-                  <i class="fas fa-chart-line mr-1"></i> Digital Growth &amp; SEO
-                </span>
-                <span class="text-xs font-mono text-slate-400">REQ-GRW-02 &bull; Full-Time</span>
-              </div>
-
-              <div>
-                <h3 class="text-xl font-extrabold text-white">SEO &amp; Performance Marketing Specialist</h3>
-                <p class="text-xs text-slate-400 mt-1">
-                  <i class="fas fa-location-dot text-cyan-400 mr-1"></i> Kowdiar, Thiruvananthapuram (Hybrid) &nbsp;&bull;&nbsp;
-                  <i class="fas fa-briefcase text-indigo-400 mr-1"></i> 3–5+ Years Experience
-                </p>
-              </div>
-
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Drive technical SEO, local &amp; global search rankings, Google/Meta/LinkedIn paid acquisition funnels, and ROI analytics (Services 02, 03 &amp; 09).
-              </p>
-
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Technical &amp; On-Page SEO</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Google &amp; Meta Ads</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">GA4 &amp; Conversion Funnels</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">B2B Lead Gen</span>
-              </div>
-            </div>
-
-            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
-              <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button type="button" onclick="openApplyModal('SEO & Performance Marketing Specialist (REQ-GRW-02)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
-                Apply for Role &rarr;
-              </button>
-            </div>
-          </article>
-
-          <!-- JOB 8: Cybersecurity & Managed IT Support Engineer -->
-          <article data-dept="security" class="job-card glass-panel p-6 sm:p-7 rounded-3xl border border-slate-800 hover:border-emerald-500/40 transition-all flex flex-col justify-between gap-5">
-            <div class="space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                  <i class="fas fa-shield-halved mr-1"></i> Cybersecurity &amp; Support
-                </span>
-                <span class="text-xs font-mono text-slate-400">REQ-SEC-01 &bull; Full-Time</span>
-              </div>
-
-              <div>
-                <h3 class="text-xl font-extrabold text-white">Cybersecurity &amp; Managed IT Support Engineer</h3>
-                <p class="text-xs text-slate-400 mt-1">
-                  <i class="fas fa-location-dot text-cyan-400 mr-1"></i> Kowdiar, Thiruvananthapuram (On-Site) &nbsp;&bull;&nbsp;
-                  <i class="fas fa-briefcase text-indigo-400 mr-1"></i> 2–5+ Years Experience
-                </p>
-              </div>
-
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Maintain our "Security by Default" promise through vulnerability assessments, endpoint hardening, backup verification, and proactive 24/7 client systems support (Services 18 &amp; 20).
-              </p>
-
-              <div class="flex flex-wrap gap-1.5 pt-1">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">VAPT &amp; Network Security</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Zero-Trust &amp; IAM</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Server Monitoring</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300">Incident Response</span>
-              </div>
-            </div>
-
-            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
-              <span class="text-xs text-emerald-400 font-semibold"><i class="fas fa-circle text-[8px] mr-1.5"></i>Actively Interviewing</span>
-              <button type="button" onclick="openApplyModal('Cybersecurity & Managed IT Support Engineer (REQ-SEC-01)')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all">
-                Apply for Role &rarr;
-              </button>
-            </div>
-          </article>
-
+        <!-- Job Cards Grid
+             Jobs are NOT written here. They live in data/jobs.json and are edited
+             through the content editor (see docs/CONTENT.md). js/global.js builds
+             the cards, the department counts and the "Active Openings" number. -->
+        <div id="jobs-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6" data-jobs-source="../data/jobs.json" aria-live="polite" aria-busy="true">
+          <p class="jobs-status lg:col-span-2 text-center text-sm text-slate-400 py-12">
+            <i class="fas fa-circle-notch fa-spin mr-2 text-cyan-400"></i>Loading open positions&hellip;
+          </p>
         </div>
+        <noscript>
+          <p class="text-center text-sm text-slate-300 py-6">
+            Our job list needs JavaScript. You can also email your CV to
+            <a href="mailto:contact@nellystech.in" class="text-cyan-400 underline">contact@nellystech.in</a>.
+          </p>
+        </noscript>
 
         <!-- Empty Search State -->
         <div id="jobs-empty" class="hidden text-center py-12 glass-panel rounded-3xl border border-slate-800 mt-6">
@@ -694,20 +402,20 @@
         <div class="space-y-3 reveal-on-scroll reveal-delay-2">
           <h4 class="text-xs font-bold text-white uppercase tracking-wider">Navigation</h4>
           <ul class="space-y-2 text-xs text-slate-200">
-            <li><a href="../index.html" class="hover:text-cyan-400 transition-colors">Home</a></li>
-            <li><a href="about.html" class="hover:text-cyan-400 transition-colors">About Us</a></li>
-            <li><a href="services.html" class="hover:text-cyan-400 transition-colors">Services (20)</a></li>
-            <li><a href="leadership.html" class="hover:text-cyan-400 transition-colors">Team</a></li>
-            <li><a href="careers.html" class="text-cyan-400 font-semibold transition-colors">Careers Portal</a></li>
+            <li><a href="../" class="hover:text-cyan-400 transition-colors">Home</a></li>
+            <li><a href="../about-us/" class="hover:text-cyan-400 transition-colors">About Us</a></li>
+            <li><a href="../services/" class="hover:text-cyan-400 transition-colors">Services (20)</a></li>
+            <li><a href="../team/" class="hover:text-cyan-400 transition-colors">Team</a></li>
+            <li><a href="../careers/" class="text-cyan-400 font-semibold transition-colors">Careers Portal</a></li>
           </ul>
         </div>
 
         <div class="space-y-3 reveal-on-scroll reveal-delay-3">
           <h4 class="text-xs font-bold text-white uppercase tracking-wider">Two Strengths</h4>
           <ul class="space-y-2 text-xs text-slate-200">
-            <li><a href="services.html#branding" class="hover:text-cyan-400 transition-colors">Digital Branding (10)</a></li>
-            <li><a href="services.html#tech" class="hover:text-cyan-400 transition-colors">IT &amp; Business (10)</a></li>
-            <li><a href="contact.html" class="hover:text-cyan-400 transition-colors">Contact Kowdiar HQ</a></li>
+            <li><a href="../services/#branding" class="hover:text-cyan-400 transition-colors">Digital Branding (10)</a></li>
+            <li><a href="../services/#tech" class="hover:text-cyan-400 transition-colors">IT &amp; Business (10)</a></li>
+            <li><a href="../contact/" class="hover:text-cyan-400 transition-colors">Contact Kowdiar HQ</a></li>
           </ul>
         </div>
 
@@ -725,8 +433,8 @@
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
         <p>&copy; 2026 Nellys Tech Private Limited. All Rights Reserved.</p>
         <div class="flex gap-6">
-          <a href="privacy.html" class="hover:text-cyan-400">Privacy Policy</a>
-          <a href="terms.html" class="hover:text-cyan-400">Terms of Service</a>
+          <a href="../privacy/" class="hover:text-cyan-400">Privacy Policy</a>
+          <a href="../terms/" class="hover:text-cyan-400">Terms of Service</a>
         </div>
       </div>
     </div>

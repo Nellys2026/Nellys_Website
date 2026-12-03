@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Software Engineering & Apps",
+    "services_range": "Services 12–15",
+    "accent": "cyan",
+    "icon": "fa-code",
+    "description": "Full-stack software engineers, database architects, and mobile developers building custom CRM/ERP modules, web applications, and iOS/Android products tailored to real operations.",
+    "highlights": "Custom Software • Web & Mobile • Systems Integration",
+    "published": true
+  },
+  {
+    "title": "Cloud, Security & DevOps",
+    "services_range": "Services 16, 18–20",
+    "accent": "indigo",
+    "icon": "fa-shield-halved",
+    "description": "DevOps practitioners, network engineers, and cybersecurity specialists managing cloud infrastructure, CI/CD pipelines, and practical security controls from day one.",
+    "highlights": "Security by Default • Cloud & DevOps • Managed IT",
+    "published": true
+  },
+  {
+    "title": "Brand & Creative Media",
+    "services_range": "Services 01, 05–07",
+    "accent": "emerald",
+    "icon": "fa-palette",
+    "description": "Design directors, copywriters, and video producers crafting cohesive brand identities, company profiles, 4K marketing films, and studio podcast series.",
+    "highlights": "Brand Identity • Content • Video & Podcasts",
+    "published": true
+  },
+  {
+    "title": "Digital Growth & Strategy",
+    "services_range": "Services 02–04, 08–10",
+    "accent": "amber",
+    "icon": "fa-chart-line",
+    "description": "SEO specialists, campaign managers, and analytics engineers building structured lead funnels, email automation workflows, and clear monthly reporting.",
+    "highlights": "SEO • Lead Generation • Analytics",
+    "published": true
+  }
+]

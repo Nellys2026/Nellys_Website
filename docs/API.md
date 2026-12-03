@@ -15,7 +15,7 @@ Versioned REST/JSON API contract for **Nellys Technologies** (`https://nellystec
 - **Protocol**: HTTPS only in production
 - **Media Type**: `application/json; charset=utf-8`
 - **Timestamps**: ISO 8601 UTC (`YYYY-MM-DDTHH:mm:ssZ`)
-- **Service Taxonomy**: Canonical codes `01–10` (Digital Branding) and `11–20` (360° IT & Business Solutions) per `pages/services.html`.
+- **Service Taxonomy**: Canonical codes `01–10` (Digital Branding) and `11–20` (360° IT & Business Solutions) per `services/index.html`.
 
 ---
 
@@ -216,7 +216,7 @@ Submit a general business, branding (`01–10`), or IT solution (`11–20`) inqu
     "serviceCode": "11",
     "budgetRange": "INR 2L - 5L",
     "message": "Looking to modernize our custom web application and ERP integration.",
-    "sourcePage": "/pages/contact.html"
+    "sourcePage": "/contact/"
   }
   ```
   - Required fields: `name`, `email`, `message`.
@@ -243,7 +243,7 @@ Submit a general business, branding (`01–10`), or IT solution (`11–20`) inqu
 
 #### `POST /api/v1/careers/apply`
 
-Submit a job application from `pages/careers.html`.
+Submit a job application from `careers/index.html`.
 
 - **Auth Required**: No
 - **Demo Mode Fallback**: Constructs a structured `mailto:contact@nellystech.in` URL containing the applicant's details.

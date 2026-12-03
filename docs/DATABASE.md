@@ -450,4 +450,4 @@ CREATE POLICY career_apps_public_insert ON career_applications
 
 - **Password Hashing**: `users.password_hash` must store Argon2id (preferred) or bcrypt (`cost >= 12`) hashes generated server-side; never store plaintext or reversible secrets.
 - **No Fake Auth**: Until a real backend service is provisioned, the static site (`https://nellystech.in`) must not simulate portal login or store credentials in client-side code.
-- **PII & Retention**: `inquiries` and `career_applications` contain personal data (`email`, `phone`, `resume_storage_key`) and should be governed by the published [Privacy Policy](../pages/privacy.html) retention schedule.
+- **PII & Retention**: `inquiries` and `career_applications` contain personal data (`email`, `phone`, `resume_storage_key`) and should be governed by the published [Privacy Policy](../privacy/index.html) retention schedule.

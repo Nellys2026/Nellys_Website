@@ -1,0 +1,9 @@
+# Redirect legacy /pages/*.html URLs to clean extensionless URLs
+/pages/about.html /about-us/ 301
+/pages/services.html /services/ 301
+/pages/leadership.html /team/ 301
+/pages/careers.html /careers/ 301
+/pages/contact.html /contact/ 301
+/pages/dashboard.html /dashboard/ 301
+/pages/privacy.html /privacy/ 301
+/pages/terms.html /terms/ 301

@@ -1,0 +1,301 @@
+# Pages CMS configuration (https://pagescms.org)
+# This file defines the editing screen non-technical staff use to update
+# website content. Staff never edit HTML: they fill in forms, press Save,
+# and Pages CMS commits the change to data/*.json in this repository.
+# Guide for staff: docs/CONTENT.md
+
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: jobs
+    label: Job openings
+    type: file
+    path: data/jobs.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Job title
+        type: string
+        required: true
+        description: "For example: Senior Full-Stack Software Engineer"
+
+      - name: reference
+        label: Reference code
+        type: string
+        description: "Short internal code shown on the card, e.g. REQ-ENG-04. Optional."
+
+      - name: department
+        label: Department
+        type: select
+        required: true
+        description: "Controls the coloured badge and which filter button the job appears under."
+        options:
+          values:
+            - { value: engineering, label: "Engineering & Cloud" }
+            - { value: branding, label: "Brand & Creative Studio" }
+            - { value: growth, label: "Digital Growth & SEO" }
+            - { value: security, label: "Cybersecurity & Support" }
+
+      - name: employment_type
+        label: Employment type
+        type: select
+        required: true
+        default: Full-Time
+        options:
+          values: [Full-Time, Part-Time, Contract, Internship]
+
+      - name: location
+        label: Location
+        type: string
+        required: true
+        default: "Kowdiar, Thiruvananthapuram (Hybrid)"
+
+      - name: experience
+        label: Experience required
+        type: string
+        description: "For example: 3–5+ Years, or Freshers welcome"
+
+      - name: summary
+        label: Short description
+        type: text
+        required: true
+        description: "Two or three sentences about the role. Plain text."
+        options:
+          maxlength: 400
+
+      - name: skills
+        label: Key skills
+        type: string
+        list: true
+        description: "Add one skill per row, e.g. React / Next.js"
+
+      - name: status
+        label: Hiring status
+        type: select
+        required: true
+        default: Accepting Applications
+        description: "Choose Closed to hide the job from the website without deleting it."
+        options:
+          values: [Accepting Applications, Actively Interviewing, Closed]
+
+      - name: date_posted
+        label: Date posted
+        type: date
+        description: "Needed for the job to appear in Google Jobs search."
+        options:
+          format: yyyy-MM-dd
+
+      - name: closing_date
+        label: Closing date
+        type: date
+        description: "Optional. The job disappears from the website automatically after this date."
+        options:
+          format: yyyy-MM-dd
+
+      - name: published
+        label: Show on website
+        type: boolean
+        default: true
+        description: "Switch off to keep the job as a draft."
+
+  - name: projects
+    label: Projects & Case Studies
+    type: file
+    path: data/projects.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+        description: "For example: Enterprise Inventory & Billing Portal"
+
+      - name: client
+        label: Client name (optional)
+        type: string
+        description: "Only include if the client has agreed to be named."
+
+      - name: industry
+        label: Industry
+        type: string
+        description: "For example: Healthcare, Retail, Education"
+
+      - name: summary
+        label: Project summary
+        type: text
+        required: true
+        description: "What was built and why it mattered (2–3 sentences)."
+        options:
+          maxlength: 400
+
+      - name: outcome
+        label: Key result (optional)
+        type: string
+        description: "Verified result only, e.g. Cut manual order entry time by 60%"
+
+      - name: services_used
+        label: Services used
+        type: string
+        list: true
+        description: "Add up to 3 capability tags, e.g. Custom Software Dev, SEO"
+
+      - name: cover_image
+        label: Cover image
+        type: image
+        description: "Optional project screenshot or photo."
+
+      - name: live_url
+        label: Live link (optional)
+        type: string
+        description: "Full URL starting with https:// if public."
+
+      - name: completed_date
+        label: Completion date
+        type: date
+        options:
+          format: yyyy-MM-dd
+
+      - name: published
+        label: Show on website
+        type: boolean
+        default: true
+
+  - name: team
+    label: Team & Leadership Members
+    type: file
+    path: data/team.json
+    format: json
+    list: true
+    fields:
+      - name: name
+        label: Full name
+        type: string
+        required: true
+
+      - name: role
+        label: Role / Title
+        type: string
+        required: true
+        description: "For example: Head of Cloud & Security"
+
+      - name: department
+        label: Division
+        type: select
+        options:
+          values:
+            - "Software Engineering & Apps"
+            - "Cloud, Security & DevOps"
+            - "Brand & Creative Media"
+            - "Digital Growth & Strategy"
+            - "Leadership & Operations"
+
+      - name: bio
+        label: Short bio
+        type: text
+        options:
+          maxlength: 300
+
+      - name: photo
+        label: Profile photo
+        type: image
+
+      - name: linkedin
+        label: LinkedIn URL (optional)
+        type: string
+        description: "Full URL starting with https://"
+
+      - name: published
+        label: Show on website
+        type: boolean
+        default: true
+
+  - name: divisions
+    label: Team Divisions
+    type: file
+    path: data/divisions.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Division name
+        type: string
+        required: true
+
+      - name: services_range
+        label: Services covered
+        type: string
+        description: "For example: Services 12–15"
+
+      - name: accent
+        label: Card accent color
+        type: select
+        default: cyan
+        options:
+          values: [cyan, indigo, emerald, amber, purple, rose]
+
+      - name: icon
+        label: FontAwesome icon class
+        type: string
+        default: fa-code
+        description: "For example: fa-code, fa-shield-halved, fa-palette, fa-chart-line"
+
+      - name: description
+        label: Description
+        type: text
+        required: true
+
+      - name: highlights
+        label: Highlights line
+        type: string
+
+      - name: published
+        label: Show on website
+        type: boolean
+        default: true
+
+  - name: testimonials
+    label: Client Testimonials
+    type: file
+    path: data/testimonials.json
+    format: json
+    list: true
+    fields:
+      - name: quote
+        label: Client quote
+        type: text
+        required: true
+        options:
+          maxlength: 450
+
+      - name: author_name
+        label: Client name
+        type: string
+        required: true
+
+      - name: author_role
+        label: Role / Title
+        type: string
+
+      - name: company
+        label: Company / Organization
+        type: string
+
+      - name: author_photo
+        label: Photo (optional)
+        type: image
+
+      - name: permission_confirmed
+        label: Written client permission confirmed
+        type: boolean
+        required: true
+        default: false
+        description: "Must be switched on to publish. Never publish a quote without client permission."
+
+      - name: published
+        label: Show on website
+        type: boolean
+        default: true

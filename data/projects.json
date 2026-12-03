@@ -1,0 +1,32 @@
+[
+  {
+    "title": "[Sample] Enterprise Inventory & Billing Portal",
+    "client": "Sample Retail Partner",
+    "industry": "Retail & E-Commerce",
+    "summary": "Unified multi-branch billing, stock tracking, and automated GST reporting into a single web portal replacing manual spreadsheets.",
+    "outcome": "Sample outcome: 60% faster daily order reconciliation",
+    "services_used": [
+      "Custom Software Dev",
+      "Database Management",
+      "Cloud Infra"
+    ],
+    "cover_image": "assets/slide1.jpg",
+    "completed_date": "2026-10-15",
+    "published": true
+  },
+  {
+    "title": "[Sample] Executive Brand Launch & Lead Funnel",
+    "client": "Sample Healthcare Clinic",
+    "industry": "Healthcare & Wellness",
+    "summary": "Complete brand identity refresh, SEO-structured website, and automated appointment inquiry workflow across web and social channels.",
+    "outcome": "Sample outcome: 3x increase in qualified monthly inquiries",
+    "services_used": [
+      "Brand Identity",
+      "SEO & Visibility",
+      "Lead Generation"
+    ],
+    "cover_image": "assets/slide2.jpg",
+    "completed_date": "2026-11-05",
+    "published": true
+  }
+]

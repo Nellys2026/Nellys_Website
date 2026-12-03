@@ -11,8 +11,9 @@
   <!-- Tailwind CSS (Local with CDN fallback) -->
   <script src="tailwind.cdn.js"></script>
   <!-- FontAwesome CDN -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <!-- Custom Stylesheet -->
+  <script>try{var t=localStorage.getItem("nellys_theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <link rel="stylesheet" href="css/global.css">
   <script>
     tailwind.config = {
@@ -73,7 +74,7 @@
         Profile 2026</span>
       <span class="font-medium">One Partner. Every Possibility — Digital Branding & 360° IT Solutions in
         Thiruvananthapuram.</span>
-      <a href="pages/services.html" class="font-semibold hover:underline flex items-center gap-1 shrink-0">
+      <a href="services/" class="font-semibold hover:underline flex items-center gap-1 shrink-0">
         Explore 20 Capabilities &rarr;
       </a>
     </div>
@@ -82,7 +83,7 @@
   <header class="sticky top-0 z-40 bg-[#0B0F19]/90 backdrop-blur-md border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <!-- LOGO & BRAND NAME -->
-      <a href="index.html" class="flex items-center gap-3 shrink-0 group">
+      <a href="./" class="flex items-center gap-3 shrink-0 group">
         <img src="nellys-logo.svg" alt="Nellys Tech Logo" class="h-9 w-auto group-hover:scale-105 transition-transform">
         <div class="flex flex-col">
           <span class="text-lg font-bold tracking-tight text-white leading-none">
@@ -93,12 +94,12 @@
       </a>
       <!-- DESKTOP NAV LINKS -->
       <nav class="hidden xl:flex items-center space-x-6 text-sm font-medium text-slate-300">
-        <a href="index.html" class="nav-link hover:text-white transition-colors">Home</a>
-        <a href="pages/about.html" class="nav-link hover:text-white transition-colors">About Us</a>
-        <a href="pages/services.html" class="nav-link hover:text-white transition-colors">Services</a>
-        <a href="pages/leadership.html" class="nav-link hover:text-white transition-colors">Team</a>
-        <a href="pages/careers.html" class="nav-link hover:text-white transition-colors">Careers</a>
-        <a href="pages/contact.html" class="nav-link hover:text-white transition-colors">Contact</a>
+        <a href="./" class="nav-link hover:text-white transition-colors">Home</a>
+        <a href="about-us/" class="nav-link hover:text-white transition-colors">About Us</a>
+        <a href="services/" class="nav-link hover:text-white transition-colors">Services</a>
+        <a href="team/" class="nav-link hover:text-white transition-colors">Team</a>
+        <a href="careers/" class="nav-link hover:text-white transition-colors">Careers</a>
+        <a href="contact/" class="nav-link hover:text-white transition-colors">Contact</a>
       </nav>
       <!-- RIGHT ACTIONS -->
       <div class="hidden sm:flex items-center gap-3 shrink-0">
@@ -109,10 +110,10 @@
           <i class="fas fa-sun text-amber-400 text-sm"></i>
         </button>
         <!-- CTA Button -->
-        <button type="button" onclick="openModal('inquiry-modal')"
+        <a href="contact/"
           class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-semibold text-xs px-4 py-2.5 rounded-lg shadow-md shadow-cyan-500/20 transition-all transform hover:-translate-y-0.5 whitespace-nowrap">
-          Inquire Now
-        </button>
+          Get Started
+        </a>
       </div>
       <!-- MOBILE MENU BUTTON -->
       <div class="flex xl:hidden items-center gap-2">
@@ -141,12 +142,12 @@
         </button>
       </div>
       <nav class="mt-6 flex flex-col space-y-4 font-medium text-slate-300">
-        <a href="index.html" class="hover:text-cyan-400 py-1 transition-colors">Home</a>
-        <a href="pages/about.html" class="hover:text-cyan-400 py-1 transition-colors">About Us</a>
-        <a href="pages/services.html" class="hover:text-cyan-400 py-1 transition-colors">Services</a>
-        <a href="pages/leadership.html" class="hover:text-cyan-400 py-1 transition-colors">Team</a>
-        <a href="pages/careers.html" class="hover:text-cyan-400 py-1 transition-colors">Careers</a>
-        <a href="pages/contact.html" class="hover:text-cyan-400 py-1 transition-colors">Contact Us</a>
+        <a href="./" class="hover:text-cyan-400 py-1 transition-colors">Home</a>
+        <a href="about-us/" class="hover:text-cyan-400 py-1 transition-colors">About Us</a>
+        <a href="services/" class="hover:text-cyan-400 py-1 transition-colors">Services</a>
+        <a href="team/" class="hover:text-cyan-400 py-1 transition-colors">Team</a>
+        <a href="careers/" class="hover:text-cyan-400 py-1 transition-colors">Careers</a>
+        <a href="contact/" class="hover:text-cyan-400 py-1 transition-colors">Contact Us</a>
       </nav>
     </div>
     <div class="pt-6 border-t border-slate-800">
@@ -184,7 +185,7 @@
 
           <!-- Main Heading -->
           <h1 class="hero-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-            Engineering tomorrow’s <br class="hidden sm:inline">
+            Empowering Your Business with
             <span class="text-gradient">intelligent tech ecosystems.</span>
           </h1>
 
@@ -200,11 +201,11 @@
 
           <!-- Action Buttons -->
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-3">
-            <a href="pages/services.html"
+            <a href="services/"
               class="w-full sm:w-auto bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold px-8 py-4 rounded-xl shadow-xl shadow-cyan-500/20 text-center transition-all transform hover:-translate-y-0.5">
               Explore 20 Capabilities &rarr;
             </a>
-            <a href="pages/contact.html"
+            <a href="contact/"
               class="hero-btn-secondary w-full sm:w-auto font-semibold px-8 py-4 rounded-xl text-center shadow-sm transition-all transform hover:-translate-y-0.5">
               Contact Our Team
             </a>
@@ -391,7 +392,7 @@
               </div>
             </div>
             <div class="pt-6 mt-6 border-t border-slate-800">
-              <a href="pages/services.html#branding"
+              <a href="services/#branding"
                 class="inline-flex items-center text-cyan-400 font-semibold text-sm hover:text-cyan-300 gap-2">
                 Explore Digital Branding Services &rarr;
               </a>
@@ -440,7 +441,7 @@
               </div>
             </div>
             <div class="pt-6 mt-6 border-t border-slate-800">
-              <a href="pages/services.html#tech"
+              <a href="services/#tech"
                 class="inline-flex items-center text-indigo-400 font-semibold text-sm hover:text-indigo-300 gap-2">
                 Explore IT & Business Solutions &rarr;
               </a>
@@ -693,6 +694,38 @@
         </div>
       </div>
     </section>
+    <!-- SELECTED PROJECTS & CASE STUDIES (commented out for now)
+    <section class="py-20 border-b border-slate-800/60" id="projects-section" hidden>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          <span class="text-xs font-bold text-cyan-400 tracking-widest uppercase bg-cyan-950/60 px-3.5 py-1.5 rounded-full border border-cyan-500/30 inline-block">
+            Selected Work
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Projects &amp; Case Studies
+          </h2>
+          <p class="text-slate-300 text-sm">
+            Real systems, brand launches, and measurable growth delivered for our partners.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" data-projects-source="data/projects.json"></div>
+      </div>
+    </section>
+    -->
+    <!-- CLIENT TESTIMONIALS (hidden until verified items are added in data/testimonials.json via Pages CMS) -->
+    <section class="py-20 bg-slate-950/40 border-b border-slate-800/60" id="testimonials-section" hidden>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          <span class="text-xs font-bold text-indigo-400 tracking-widest uppercase bg-indigo-950/60 px-3.5 py-1.5 rounded-full border border-indigo-500/30 inline-block">
+            Client Stories
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Trusted by Teams We Build With
+          </h2>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" data-testimonials-source="data/testimonials.json"></div>
+      </div>
+    </section>
     <!-- SECTION 8: LET'S BUILD SOMETHING TOGETHER (Page 32) -->
     <section class="py-16 bg-gradient-to-r from-slate-900 via-cyan-950/40 to-slate-900 border-b border-slate-800/60"
       id="cta-section">
@@ -716,7 +749,7 @@
             </p>
           </div>
           <div class="flex flex-col sm:flex-row gap-4 shrink-0 w-full lg:w-auto reveal-on-scroll reveal-delay-2">
-            <a href="pages/contact.html"
+            <a href="contact/"
               class="bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold px-8 py-4 rounded-xl shadow-lg text-center text-sm transform transition hover:-translate-y-0.5">
               Contact Nellys Tech
             </a>
@@ -764,23 +797,23 @@
         <div class="space-y-3 reveal-on-scroll reveal-delay-2">
           <h4 class="text-xs font-bold text-white uppercase tracking-wider">Navigation</h4>
           <ul class="space-y-2 text-xs text-slate-200">
-            <li><a href="index.html" class="hover:text-cyan-400 transition-colors">Home</a></li>
-            <li><a href="pages/about.html" class="hover:text-cyan-400 transition-colors">About Us</a></li>
-            <li><a href="pages/services.html" class="hover:text-cyan-400 transition-colors">Services</a></li>
-            <li><a href="pages/leadership.html" class="hover:text-cyan-400 transition-colors">Team</a></li>
-            <li><a href="pages/careers.html" class="hover:text-cyan-400 transition-colors">Careers</a></li>
+            <li><a href="./" class="hover:text-cyan-400 transition-colors">Home</a></li>
+            <li><a href="about-us/" class="hover:text-cyan-400 transition-colors">About Us</a></li>
+            <li><a href="services/" class="hover:text-cyan-400 transition-colors">Services</a></li>
+            <li><a href="team/" class="hover:text-cyan-400 transition-colors">Team</a></li>
+            <li><a href="careers/" class="hover:text-cyan-400 transition-colors">Careers</a></li>
           </ul>
         </div>
         <!-- COL 3: TWO PILLARS -->
         <div class="space-y-3 reveal-on-scroll reveal-delay-3">
           <h4 class="text-xs font-bold text-white uppercase tracking-wider">Two Strengths</h4>
           <ul class="space-y-2 text-xs text-slate-200">
-            <li><a href="pages/services.html#branding" class="hover:text-cyan-400 transition-colors">Executive Visibility</a>
+            <li><a href="services/#branding" class="hover:text-cyan-400 transition-colors">Executive Visibility</a>
             </li>
-            <li><a href="pages/services.html#branding" class="hover:text-cyan-400 transition-colors">Digital Branding </a>
+            <li><a href="services/#branding" class="hover:text-cyan-400 transition-colors">Digital Branding </a>
             </li>
-            <li><a href="pages/services.html#tech" class="hover:text-cyan-400 transition-colors">360° IT Solutions </a></li>
-            <li><a href="pages/contact.html" class="hover:text-cyan-400 transition-colors">Contact Kowdiar HQ</a></li>
+            <li><a href="services/#tech" class="hover:text-cyan-400 transition-colors">360° IT Solutions </a></li>
+            <li><a href="contact/" class="hover:text-cyan-400 transition-colors">Contact Kowdiar HQ</a></li>
           </ul>
         </div>
         <!-- COL 4: PROMISES & QUALITY -->
@@ -797,8 +830,8 @@
         class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4 reveal-on-scroll reveal-delay-2">
         <p>&copy; 2026 Nellys Tech Private Limited. All Rights Reserved.</p>
         <div class="flex space-x-6">
-          <a href="pages/privacy.html" class="hover:text-slate-300">Privacy Policy</a>
-          <a href="pages/terms.html" class="hover:text-slate-300">Terms of Service</a>
+          <a href="privacy/" class="hover:text-slate-300">Privacy Policy</a>
+          <a href="terms/" class="hover:text-slate-300">Terms of Service</a>
         </div>
       </div>
     </div>

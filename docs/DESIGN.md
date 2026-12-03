@@ -6,7 +6,7 @@
 
 ## 1. Theme Modes & Default
 
-- **Default Mode**: Dark (`data-theme="dark"` on `<html>` across `index.html` and `pages/*.html`).
+- **Default Mode**: Dark (`data-theme="dark"` on `<html>` across `index.html` and all `*/index.html` subpages).
 - **Light Mode**: Soft Indigo Mist (`:root` / `data-theme="light"`).
 - **Theme Switching**: Driven exclusively by the `[data-theme]` attribute on `<html>` (and Tailwind `darkMode: ['selector', '[data-theme="dark"]']`).
 

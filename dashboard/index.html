@@ -8,14 +8,15 @@
   <meta name="description" content="Interactive Client Portal preview for Nellys Tech Pvt. Ltd. — track projects and support tickets via our API-ready frontend.">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <script src="../tailwind.cdn.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <script>try{var t=localStorage.getItem("nellys_theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <link rel="stylesheet" href="../css/global.css">
-  <link rel="canonical" href="https://nellystech.in/pages/dashboard.html">
+  <link rel="canonical" href="https://nellystech.in/dashboard/">
   <meta property="og:site_name" content="Nellys Tech Pvt. Ltd.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Client Portal (Demo) | Nellys Tech Pvt. Ltd.">
   <meta property="og:description" content="Interactive Client Portal preview for Nellys Tech Pvt. Ltd. — track projects and support tickets via our API-ready frontend.">
-  <meta property="og:url" content="https://nellystech.in/pages/dashboard.html">
+  <meta property="og:url" content="https://nellystech.in/dashboard/">
   <meta name="twitter:card" content="summary">
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white">
@@ -23,7 +24,7 @@
 
   <header class="sticky top-0 z-40 bg-[#0B0F19]/90 backdrop-blur-md border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="../index.html" class="flex items-center gap-3 shrink-0 group">
+      <a href="../" class="flex items-center gap-3 shrink-0 group">
         <img src="../nellys-logo.svg" alt="Nellys Tech Logo" class="h-9 w-auto group-hover:scale-105 transition-transform">
         <div class="flex flex-col">
           <span class="text-lg font-bold tracking-tight text-white leading-none">Nellys <span class="text-cyan-400">Tech</span></span>
@@ -31,19 +32,19 @@
         </div>
       </a>
       <nav class="hidden xl:flex items-center space-x-6 text-sm font-medium text-slate-300">
-        <a href="../index.html" class="nav-link hover:text-white transition-colors">Home</a>
-        <a href="about.html" class="nav-link hover:text-white transition-colors">About Us</a>
-        <a href="services.html" class="nav-link hover:text-white transition-colors">Services</a>
-        <a href="leadership.html" class="nav-link hover:text-white transition-colors">Team</a>
-        <a href="careers.html" class="nav-link hover:text-white transition-colors">Careers</a>
-        <a href="contact.html" class="nav-link hover:text-white transition-colors">Contact</a>
-        <a href="dashboard.html" class="nav-link px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 font-bold border border-cyan-500/30">Portal Demo</a>
+        <a href="../" class="nav-link hover:text-white transition-colors">Home</a>
+        <a href="../about-us/" class="nav-link hover:text-white transition-colors">About Us</a>
+        <a href="../services/" class="nav-link hover:text-white transition-colors">Services</a>
+        <a href="../team/" class="nav-link hover:text-white transition-colors">Team</a>
+        <a href="../careers/" class="nav-link hover:text-white transition-colors">Careers</a>
+        <a href="../contact/" class="nav-link hover:text-white transition-colors">Contact</a>
+        <a href="../dashboard/" class="nav-link px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 font-bold border border-cyan-500/30">Portal Demo</a>
       </nav>
       <div class="hidden sm:flex items-center gap-3 shrink-0">
         <button type="button" class="theme-toggle-btn w-9 h-9 rounded-lg bg-slate-800/80 border border-slate-700/80 flex items-center justify-center transition-all hover:scale-105" title="Toggle Theme" aria-label="Toggle Theme">
           <i class="fas fa-sun text-amber-400 text-sm"></i>
         </button>
-        <a href="contact.html" class="bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-4 py-2.5 rounded-lg transition-colors whitespace-nowrap">Contact Us</a>
+        <a href="../contact/" class="bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs px-4 py-2.5 rounded-lg transition-colors whitespace-nowrap">Contact Us</a>
       </div>
       <div class="flex xl:hidden items-center gap-2">
         <button type="button" class="theme-toggle-btn w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center" title="Toggle Theme" aria-label="Toggle Theme">
@@ -68,13 +69,13 @@
         </button>
       </div>
       <nav class="mt-6 flex flex-col space-y-4 font-medium text-slate-300">
-        <a href="../index.html" class="hover:text-cyan-400 py-1 transition-colors">Home</a>
-        <a href="about.html" class="hover:text-cyan-400 py-1 transition-colors">About Us</a>
-        <a href="services.html" class="hover:text-cyan-400 py-1 transition-colors">Services</a>
-        <a href="leadership.html" class="hover:text-cyan-400 py-1 transition-colors">Team</a>
-        <a href="careers.html" class="hover:text-cyan-400 py-1 transition-colors">Careers</a>
-        <a href="contact.html" class="hover:text-cyan-400 py-1 transition-colors">Contact Us</a>
-        <a href="dashboard.html" class="text-cyan-400 font-bold py-1">Portal Demo</a>
+        <a href="../" class="hover:text-cyan-400 py-1 transition-colors">Home</a>
+        <a href="../about-us/" class="hover:text-cyan-400 py-1 transition-colors">About Us</a>
+        <a href="../services/" class="hover:text-cyan-400 py-1 transition-colors">Services</a>
+        <a href="../team/" class="hover:text-cyan-400 py-1 transition-colors">Team</a>
+        <a href="../careers/" class="hover:text-cyan-400 py-1 transition-colors">Careers</a>
+        <a href="../contact/" class="hover:text-cyan-400 py-1 transition-colors">Contact Us</a>
+        <a href="../dashboard/" class="text-cyan-400 font-bold py-1">Portal Demo</a>
       </nav>
     </div>
   </div>
@@ -219,9 +220,9 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
       <p>&copy; 2026 Nellys Tech Private Limited. All Rights Reserved.</p>
       <div class="flex gap-6">
-        <a href="privacy.html" class="hover:text-cyan-400">Privacy Policy</a>
-        <a href="terms.html" class="hover:text-cyan-400">Terms of Service</a>
-        <a href="contact.html" class="hover:text-cyan-400">Contact</a>
+        <a href="../privacy/" class="hover:text-cyan-400">Privacy Policy</a>
+        <a href="../terms/" class="hover:text-cyan-400">Terms of Service</a>
+        <a href="../contact/" class="hover:text-cyan-400">Contact</a>
       </div>
     </div>
   </footer>

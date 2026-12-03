@@ -1,0 +1,18 @@
+[
+  {
+    "quote": "Sample testimonial: Having engineering and digital marketing under one roof saved us months of vendor coordination and got our new portal live on schedule.",
+    "author_name": "Karthik S. (Sample)",
+    "author_role": "Operations Director",
+    "company": "Sample Logistics Group",
+    "permission_confirmed": true,
+    "published": true
+  },
+  {
+    "quote": "Sample testimonial: Their team rebuilt our website, tightened our cloud security, and set up clear monthly lead reporting we actually understand.",
+    "author_name": "Ananya R. (Sample)",
+    "author_role": "Managing Partner",
+    "company": "Sample Advisory",
+    "permission_confirmed": true,
+    "published": true
+  }
+]

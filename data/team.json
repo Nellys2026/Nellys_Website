@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Arjun Menon (Sample)",
+    "role": "Head of Software Engineering",
+    "department": "Software Engineering & Apps",
+    "bio": "Sample profile: Leads full-stack architecture, API integrations, and enterprise web/mobile delivery.",
+    "published": true
+  },
+  {
+    "name": "Meera Nair (Sample)",
+    "role": "Cloud & Security Lead",
+    "department": "Cloud, Security & DevOps",
+    "bio": "Sample profile: Oversees cloud infrastructure, CI/CD automation, and security-by-default audits.",
+    "published": true
+  },
+  {
+    "name": "Rohan Varma (Sample)",
+    "role": "Creative & Growth Director",
+    "department": "Brand & Creative Media",
+    "bio": "Sample profile: Directs brand identity systems, 4K video/podcast production, and growth campaigns.",
+    "published": true
+  }
+]
