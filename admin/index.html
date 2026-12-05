@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Website Manager | Nellys Tech Pvt. Ltd.</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script src="../tailwind.cdn.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <script>try{var t=localStorage.getItem("nellys_theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <link rel="stylesheet" href="../css/global.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="sticky top-0 z-40 bg-[#0B0F19]/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="../" class="flex items-center gap-3 shrink-0 group">
+        <img src="../nellys-logo.svg" alt="Nellys Tech Logo" class="h-9 w-auto group-hover:scale-105 transition-transform">
+        <div class="flex flex-col">
+          <span class="text-lg font-bold tracking-tight text-white leading-none">
+            Nellys <span class="text-cyan-400">Website Manager</span>
+          </span>
+          <span class="text-[10px] text-slate-400 mt-0.5">Simple content &amp; hiring portal</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-3">
+        <a href="../" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 text-xs font-medium text-slate-200 hover:border-cyan-500">
+          <i class="fas fa-arrow-up-right-from-square text-[10px]"></i> View Live Website
+        </a>
+        <button class="theme-toggle-btn w-9 h-9 rounded-lg bg-slate-800/80 border border-slate-700/80 flex items-center justify-center" type="button" aria-label="Toggle Theme" title="Toggle Theme">
+          <i class="fas fa-sun text-amber-400 text-sm"></i>
+        </button>
+        <button id="admin-logout-btn" type="button" class="hidden px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="flex-grow py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-6">
+
+      <!-- OFFLINE NOTICE -->
+      <div id="admin-offline-banner" class="hidden max-w-xl mx-auto p-6 rounded-2xl border border-rose-500/40 bg-rose-500/10 text-sm text-rose-400 space-y-2">
+        <p class="font-bold text-base"><i class="fas fa-plug-circle-xmark mr-2" aria-hidden="true"></i>The local server is not running</p>
+        <p class="text-xs leading-relaxed">Open your terminal in the project folder and run <code>node server/server.js</code>, then refresh this page at <code>http://127.0.0.1:8000/admin/</code>.</p>
+      </div>
+
+      <!-- FIRST-TIME SETUP -->
+      <section id="admin-setup-card" class="hidden max-w-md mx-auto glass-panel p-8 space-y-5">
+        <div>
+          <span class="section-kicker">Welcome</span>
+          <h1 class="text-2xl font-bold text-white mt-1">Create Your Admin Account</h1>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">This one-time step sets up your login so only authorized team members can edit the website.</p>
+        </div>
+        <form id="admin-setup-form" data-api-handled="true" class="space-y-4 text-sm">
+          <div>
+            <label for="setup-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Your Full Name</label>
+            <input id="setup-name" type="text" required placeholder="e.g. Priya Menon" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3.5 py-2.5 text-white text-xs">
+          </div>
+          <div>
+            <label for="setup-email" class="block text-xs font-semibold text-slate-300 mb-1.5">Work Email</label>
+            <input id="setup-email" type="email" required placeholder="you@nellystech.in" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3.5 py-2.5 text-white text-xs">
+          </div>
+          <div>
+            <label for="setup-password" class="block text-xs font-semibold text-slate-300 mb-1.5">Choose a Password (at least 8 characters)</label>
+            <input id="setup-password" type="password" required minlength="8" placeholder="Enter password" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3.5 py-2.5 text-white text-xs">
+          </div>
+          <button type="submit" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 rounded-lg text-xs transition-colors">
+            Create Account &amp; Open Manager
+          </button>
+        </form>
+      </section>
+
+      <!-- SIGN IN -->
+      <section id="admin-login-card" class="hidden max-w-md mx-auto glass-panel p-8 space-y-5">
+        <div>
+          <span class="section-kicker">Sign in</span>
+          <h1 class="text-2xl font-bold text-white mt-1">Website Manager Login</h1>
+          <p class="text-xs text-slate-400 mt-1.5">Sign in to add, edit, or hide jobs, projects, team members, and messages.</p>
+        </div>
+        <form id="admin-login-form" data-api-handled="true" class="space-y-4 text-sm">
+          <div>
+            <label for="login-email" class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address</label>
+            <input id="login-email" type="email" required placeholder="you@nellystech.in" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3.5 py-2.5 text-white text-xs">
+          </div>
+          <div>
+            <label for="login-password" class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
+            <input id="login-password" type="password" required placeholder="Enter your password" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3.5 py-2.5 text-white text-xs">
+          </div>
+          <button type="submit" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 rounded-lg text-xs transition-colors">
+            Sign In
+          </button>
+        </form>
+      </section>
+
+      <!-- MAIN WORKSPACE -->
+      <section id="admin-workspace" class="hidden grid lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="lg:col-span-3 glass-panel p-4 space-y-4 lg:sticky lg:top-24">
+          <div class="px-2 pb-3 border-b border-slate-800">
+            <p class="text-[11px] text-slate-400">Signed in as</p>
+            <p id="admin-user-badge" class="text-sm font-bold text-white truncate">Admin</p>
+          </div>
+          <nav class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0" role="tablist" aria-label="Manager sections">
+            <button type="button" role="tab" aria-selected="true" data-admin-tab="overview" class="admin-tab-btn flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-semibold text-left whitespace-nowrap bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+              <i class="fas fa-house w-4 text-center" aria-hidden="true"></i> Home &amp; Summary
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-admin-tab="jobs" class="admin-tab-btn flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-medium text-left whitespace-nowrap text-slate-300 hover:bg-slate-800/60">
+              <i class="fas fa-briefcase w-4 text-center" aria-hidden="true"></i> Job Openings
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-admin-tab="projects" class="admin-tab-btn flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-medium text-left whitespace-nowrap text-slate-300 hover:bg-slate-800/60">
+              <i class="fas fa-folder-open w-4 text-center" aria-hidden="true"></i> Projects
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-admin-tab="team" class="admin-tab-btn flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-medium text-left whitespace-nowrap text-slate-300 hover:bg-slate-800/60">
+              <i class="fas fa-users w-4 text-center" aria-hidden="true"></i> Team Members
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-admin-tab="testimonials" class="admin-tab-btn flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-medium text-left whitespace-nowrap text-slate-300 hover:bg-slate-800/60">
+              <i class="fas fa-comment-dots w-4 text-center" aria-hidden="true"></i> Client Quotes
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-admin-tab="inbox" class="admin-tab-btn flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-medium text-left whitespace-nowrap text-slate-300 hover:bg-slate-800/60">
+              <i class="fas fa-inbox w-4 text-center" aria-hidden="true"></i> Messages &amp; Applicants
+            </button>
+          </nav>
+        </aside>
+
+        <!-- RIGHT CONTENT AREA -->
+        <div class="lg:col-span-9 space-y-6">
+
+          <!-- TAB: HOME / SUMMARY -->
+          <div data-admin-panel="overview" class="space-y-6">
+            <div class="glass-panel p-6 space-y-2">
+              <h1 class="text-2xl font-bold text-white">What would you like to update today?</h1>
+              <p class="text-xs text-slate-400">Pick a quick action below, or use the menu on the left. Changes to jobs, team, and quotes go live right away.</p>
+              <div class="flex flex-wrap gap-2.5 pt-3">
+                <button type="button" data-jump-tab="jobs" class="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold">+ Post a New Job</button>
+                <button type="button" data-jump-tab="team" class="px-4 py-2 rounded-lg border border-slate-700 hover:border-cyan-500 text-slate-200 text-xs font-semibold">+ Add Team Member</button>
+                <button type="button" data-jump-tab="projects" class="px-4 py-2 rounded-lg border border-slate-700 hover:border-cyan-500 text-slate-200 text-xs font-semibold">+ Add Project</button>
+                <button type="button" data-jump-tab="inbox" class="px-4 py-2 rounded-lg border border-slate-700 hover:border-cyan-500 text-slate-200 text-xs font-semibold">Check New Messages</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" id="admin-kpi-grid"></div>
+          </div>
+
+          <!-- TAB: JOB OPENINGS -->
+          <div data-admin-panel="jobs" class="hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-xl font-bold text-white">Job Openings</h2>
+                <p class="text-xs text-slate-400">Add new roles, edit existing ones, or temporarily hide a role without deleting it.</p>
+              </div>
+              <a href="../careers/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-cyan-400 hover:underline">Open Careers Page &rarr;</a>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+              <form id="admin-job-form" data-api-handled="true" class="lg:col-span-5 glass-panel p-5 space-y-3 text-xs">
+                <div class="flex items-center justify-between">
+                  <h3 id="job-form-heading" class="text-base font-bold text-white">Add New Job</h3>
+                  <button id="job-cancel-edit" type="button" class="hidden text-xs text-slate-400 hover:text-cyan-400 underline">Cancel Edit</button>
+                </div>
+                <div>
+                  <label for="job-title" class="block font-semibold text-slate-300 mb-1">Job Title *</label>
+                  <input id="job-title" type="text" required placeholder="e.g. Full-Stack Developer" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="job-dept" class="block font-semibold text-slate-300 mb-1">Team / Department</label>
+                    <select id="job-dept" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                      <option value="engineering">Engineering &amp; Cloud</option>
+                      <option value="branding">Brand &amp; Creative</option>
+                      <option value="growth">Digital Growth &amp; SEO</option>
+                      <option value="security">Cybersecurity &amp; IT</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="job-type" class="block font-semibold text-slate-300 mb-1">Work Type</label>
+                    <select id="job-type" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                      <option>Full-Time</option>
+                      <option>Part-Time</option>
+                      <option>Contract</option>
+                      <option>Internship</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="job-exp" class="block font-semibold text-slate-300 mb-1">Experience</label>
+                    <input id="job-exp" type="text" placeholder="e.g. 2–4 Years" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                  </div>
+                  <div>
+                    <label for="job-ref" class="block font-semibold text-slate-300 mb-1">Code (optional)</label>
+                    <input id="job-ref" type="text" placeholder="e.g. REQ-ENG-04" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                  </div>
+                </div>
+                <div>
+                  <label for="job-loc" class="block font-semibold text-slate-300 mb-1">Location</label>
+                  <input id="job-loc" type="text" value="Kowdiar, Thiruvananthapuram (Hybrid)" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                </div>
+                <div>
+                  <label for="job-summary" class="block font-semibold text-slate-300 mb-1">Short Description *</label>
+                  <textarea id="job-summary" rows="3" required placeholder="2–3 sentences describing what the person will do..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white"></textarea>
+                </div>
+                <div>
+                  <label for="job-skills" class="block font-semibold text-slate-300 mb-1">Key Skills (comma separated)</label>
+                  <input id="job-skills" type="text" placeholder="e.g. React, Node.js, PostgreSQL" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                </div>
+                <button id="job-submit-btn" type="submit" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-2.5 rounded-lg">Save Job Opening</button>
+              </form>
+
+              <div class="lg:col-span-7 glass-panel p-5 space-y-3">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="text-base font-bold text-white">All Jobs</h3>
+                  <input id="admin-job-search" type="text" aria-label="Search jobs" placeholder="Search jobs..." class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white w-44">
+                </div>
+                <div id="admin-jobs-list" class="space-y-2.5"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: PROJECTS -->
+          <div data-admin-panel="projects" class="hidden space-y-6">
+            <div>
+              <h2 class="text-xl font-bold text-white">Projects &amp; Case Studies</h2>
+              <p class="text-xs text-slate-400">Keep a list of completed client work. You can prepare drafts here and publish them when ready.</p>
+            </div>
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+              <form id="admin-project-form" data-api-handled="true" class="lg:col-span-5 glass-panel p-5 space-y-3 text-xs">
+                <div class="flex items-center justify-between">
+                  <h3 id="proj-form-heading" class="text-base font-bold text-white">Add Project</h3>
+                  <button id="proj-cancel-edit" type="button" class="hidden text-xs text-slate-400 hover:text-cyan-400 underline">Cancel Edit</button>
+                </div>
+                <div>
+                  <label for="proj-title" class="block font-semibold text-slate-300 mb-1">Project Name *</label>
+                  <input id="proj-title" type="text" required placeholder="e.g. Retail Billing & Stock Portal" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="proj-client" class="block font-semibold text-slate-300 mb-1">Client (optional)</label>
+                    <input id="proj-client" type="text" placeholder="Only if permitted" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                  </div>
+                  <div>
+                    <label for="proj-industry" class="block font-semibold text-slate-300 mb-1">Industry</label>
+                    <input id="proj-industry" type="text" placeholder="e.g. Healthcare" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                  </div>
+                </div>
+                <div>
+                  <label for="proj-summary" class="block font-semibold text-slate-300 mb-1">What We Built *</label>
+                  <textarea id="proj-summary" rows="3" required placeholder="Short summary of the project..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white"></textarea>
+                </div>
+                <div>
+                  <label for="proj-outcome" class="block font-semibold text-slate-300 mb-1">Result / Outcome (optional)</label>
+                  <input id="proj-outcome" type="text" placeholder="e.g. Cut manual reporting time by half" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                </div>
+                <div>
+                  <label for="proj-services" class="block font-semibold text-slate-300 mb-1">Services Used (comma separated)</label>
+                  <input id="proj-services" type="text" placeholder="e.g. Custom Software, SEO" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                </div>
+                <button id="proj-submit-btn" type="submit" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-2.5 rounded-lg">Save Project</button>
+              </form>
+              <div class="lg:col-span-7 glass-panel p-5 space-y-3">
+                <h3 class="text-base font-bold text-white">Saved Projects</h3>
+                <div id="admin-projects-list" class="space-y-2.5"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: TEAM MEMBERS -->
+          <div data-admin-panel="team" class="hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-xl font-bold text-white">Team Members</h2>
+                <p class="text-xs text-slate-400">Profiles published here automatically appear on the Team page.</p>
+              </div>
+              <a href="../team/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-cyan-400 hover:underline">Open Team Page &rarr;</a>
+            </div>
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+              <form id="admin-team-form" data-api-handled="true" class="lg:col-span-5 glass-panel p-5 space-y-3 text-xs">
+                <div class="flex items-center justify-between">
+                  <h3 id="team-form-heading" class="text-base font-bold text-white">Add Team Member</h3>
+                  <button id="team-cancel-edit" type="button" class="hidden text-xs text-slate-400 hover:text-cyan-400 underline">Cancel Edit</button>
+                </div>
+                <div>
+                  <label for="team-name" class="block font-semibold text-slate-300 mb-1">Full Name *</label>
+                  <input id="team-name" type="text" required placeholder="e.g. Arjun Menon" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                </div>
+                <div>
+                  <label for="team-role" class="block font-semibold text-slate-300 mb-1">Role / Title *</label>
+                  <input id="team-role" type="text" required placeholder="e.g. Lead Software Engineer" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                </div>
+                <div>
+                  <label for="team-dept" class="block font-semibold text-slate-300 mb-1">Division</label>
+                  <select id="team-dept" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                    <option>Software Engineering &amp; Apps</option>
+                    <option>Cloud, Security &amp; DevOps</option>
+                    <option>Brand &amp; Creative Media</option>
+                    <option>Digital Growth &amp; Strategy</option>
+                    <option>Leadership &amp; Operations</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="team-bio" class="block font-semibold text-slate-300 mb-1">Short Bio</label>
+                  <textarea id="team-bio" rows="2" placeholder="One or two sentences about their work..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white"></textarea>
+                </div>
+                <button id="team-submit-btn" type="submit" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-2.5 rounded-lg">Save Team Member</button>
+              </form>
+              <div class="lg:col-span-7 glass-panel p-5 space-y-3">
+                <h3 class="text-base font-bold text-white">Team Directory</h3>
+                <div id="admin-team-list" class="space-y-2.5"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: TESTIMONIALS -->
+          <div data-admin-panel="testimonials" class="hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-xl font-bold text-white">Client Quotes (Testimonials)</h2>
+                <p class="text-xs text-slate-400">Only quotes with client permission checked will appear on the homepage.</p>
+              </div>
+              <a href="../" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-cyan-400 hover:underline">Open Homepage &rarr;</a>
+            </div>
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+              <form id="admin-testi-form" data-api-handled="true" class="lg:col-span-5 glass-panel p-5 space-y-3 text-xs">
+                <div class="flex items-center justify-between">
+                  <h3 id="testi-form-heading" class="text-base font-bold text-white">Add Client Quote</h3>
+                  <button id="testi-cancel-edit" type="button" class="hidden text-xs text-slate-400 hover:text-cyan-400 underline">Cancel Edit</button>
+                </div>
+                <div>
+                  <label for="testi-quote" class="block font-semibold text-slate-300 mb-1">What the Client Said *</label>
+                  <textarea id="testi-quote" rows="3" required placeholder="Client feedback quote..." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="testi-author" class="block font-semibold text-slate-300 mb-1">Client Name *</label>
+                    <input id="testi-author" type="text" required placeholder="e.g. Karthik S." class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                  </div>
+                  <div>
+                    <label for="testi-role" class="block font-semibold text-slate-300 mb-1">Their Title</label>
+                    <input id="testi-role" type="text" placeholder="e.g. Managing Director" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                  </div>
+                </div>
+                <div>
+                  <label for="testi-company" class="block font-semibold text-slate-300 mb-1">Company</label>
+                  <input id="testi-company" type="text" placeholder="Company Name" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-white">
+                </div>
+                <label class="flex items-center gap-2 text-slate-300 pt-1">
+                  <input id="testi-perm" type="checkbox" required> Written client permission confirmed
+                </label>
+                <button id="testi-submit-btn" type="submit" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-2.5 rounded-lg">Save Quote</button>
+              </form>
+              <div class="lg:col-span-7 glass-panel p-5 space-y-3">
+                <h3 class="text-base font-bold text-white">Saved Quotes</h3>
+                <div id="admin-testi-list" class="space-y-2.5"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: INBOX & APPLICANTS -->
+          <div data-admin-panel="inbox" class="hidden space-y-6">
+            <div>
+              <h2 class="text-xl font-bold text-white">Messages &amp; Job Applicants</h2>
+              <p class="text-xs text-slate-400">Inquiries sent from the Contact page and applications sent from the Careers page.</p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-6 items-start">
+              <div class="glass-panel p-5 space-y-3">
+                <h3 class="text-base font-bold text-white">Website Inquiries</h3>
+                <div id="admin-inquiries-list" class="space-y-2.5 text-xs"></div>
+              </div>
+              <div class="glass-panel p-5 space-y-3">
+                <h3 class="text-base font-bold text-white">Job Applications</h3>
+                <div id="admin-apps-list" class="space-y-2.5 text-xs"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-[#04070E] border-t border-slate-800/80 pt-8 pb-8 text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+      <p>&copy; 2026 Nellys Tech Private Limited. All Rights Reserved.</p>
+      <div class="flex gap-5">
+        <a href="../privacy/" class="hover:text-cyan-400">Privacy Policy</a>
+        <a href="../terms/" class="hover:text-cyan-400">Terms of Service</a>
+        <a href="../contact/" class="hover:text-cyan-400">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/global.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

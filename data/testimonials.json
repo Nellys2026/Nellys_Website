@@ -4,15 +4,15 @@
     "author_name": "Karthik S. (Sample)",
     "author_role": "Operations Director",
     "company": "Sample Logistics Group",
-    "permission_confirmed": true,
-    "published": true
+    "permission_confirmed": false,
+    "published": false
   },
   {
     "quote": "Sample testimonial: Their team rebuilt our website, tightened our cloud security, and set up clear monthly lead reporting we actually understand.",
     "author_name": "Ananya R. (Sample)",
     "author_role": "Managing Partner",
     "company": "Sample Advisory",
-    "permission_confirmed": true,
-    "published": true
+    "permission_confirmed": false,
+    "published": false
   }
 ]

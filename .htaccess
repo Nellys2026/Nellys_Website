@@ -1,0 +1,29 @@
+# Apache / LiteSpeed rules for Hostinger shared hosting
+ErrorDocument 404 /404.html
+
+# Security headers
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Never cache dynamic JSON data files
+<FilesMatch "\.json$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>
+
+# Legacy /pages/*.html 301 redirects
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^pages/about\.html$ /about-us/ [R=301,L]
+  RewriteRule ^pages/services\.html$ /services/ [R=301,L]
+  RewriteRule ^pages/leadership\.html$ /team/ [R=301,L]
+  RewriteRule ^pages/careers\.html$ /careers/ [R=301,L]
+  RewriteRule ^pages/contact\.html$ /contact/ [R=301,L]
+  RewriteRule ^pages/privacy\.html$ /privacy/ [R=301,L]
+  RewriteRule ^pages/terms\.html$ /terms/ [R=301,L]
+</IfModule>

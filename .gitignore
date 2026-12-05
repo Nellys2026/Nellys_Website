@@ -24,3 +24,6 @@ test_*.png
 .env.*
 *.pem
 *.key
+
+# Local Node.js backend database & session secret
+server/data/

@@ -59,7 +59,7 @@ function applyTheme(theme) {
   /* Update logo image for optimal light/white vs dark background contrast */
   document.querySelectorAll('img[src*="nellys-logo"]').forEach(img => {
     const rawSrc = img.getAttribute('src') || '';
-    const prefix = rawSrc.startsWith('../') ? '../' : '';
+    const prefix = rawSrc.startsWith('../') ? '../' : (rawSrc.startsWith('/') ? '/' : '');
     img.src = prefix + (theme === 'light' ? 'nellys-logo-light.svg' : 'nellys-logo-dark.svg');
   });
 }
@@ -242,17 +242,59 @@ function initFilters() {
 function initContactForm() {
   document.querySelectorAll('form').forEach(form => {
     if (form.dataset.apiHandled === 'true') return;
-    form.addEventListener('submit', e => {
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       const formName = form.dataset.formName || 'Website Inquiry';
+      const fields = {};
       const lines = [];
       form.querySelectorAll('input, select, textarea').forEach(el => {
         if (el.type === 'submit' || el.type === 'button' || el.type === 'file') return;
         const val = (el.value || '').trim();
         if (!val) return;
         const label = el.name || el.id || el.placeholder || 'Field';
+        fields[label] = val;
         lines.push(`${label}: ${val}`);
       });
+
+      // If the local Node.js backend is running on this origin, save directly to SQLite
+      if (window.location.protocol.startsWith('http')) {
+        try {
+          const isCareer = form.id === 'career-apply-form' || formName.toLowerCase().includes('career');
+          const endpoint = isCareer ? '/api/v1/careers/apply' : '/api/v1/inquiries';
+          const payload = isCareer
+            ? {
+                role: fields['Role'] || 'General / Open Application',
+                name: fields['Full Name'] || '',
+                phone: fields['Phone'] || '',
+                email: fields['Email'] || '',
+                experience: fields['Experience'] || '',
+                portfolioUrl: fields['Portfolio / Resume Link'] || '',
+                coverNote: fields['Cover Note'] || ''
+              }
+            : {
+                name: fields['Full Name'] || fields['Name'] || '',
+                email: fields['Email'] || '',
+                phone: fields['Phone'] || '',
+                service: fields['Service'] || formName,
+                requirements: fields['Requirements'] || fields['Message'] || lines.join('\n'),
+                sourcePage: window.location.pathname
+              };
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            showToast('Submitted successfully! Our team has received your request.', 'success');
+            form.reset();
+            const modal = form.closest('.modal-overlay');
+            if (modal) closeModal(modal.id);
+            return;
+          }
+        } catch (_) {
+          // Static host without backend — fall back to mailto: below
+        }
+      }
 
       const subject = encodeURIComponent(`[Nellys Tech] ${formName}`);
       const body = encodeURIComponent(lines.join('\n') || 'Hello Nellys Tech team,');
@@ -285,6 +327,7 @@ function showToast(message, type = 'info') {
   const iconEl = document.createElement('i');
   iconEl.className = `fas ${icons[type] || icons.info} text-lg`;
   const textEl = document.createElement('span');
+  textEl.className = 'text-white';
   textEl.textContent = message;
   toast.appendChild(iconEl);
   toast.appendChild(textEl);
@@ -388,46 +431,9 @@ function initLetterReveal() {
   if (window.__letterRevealInitialized) return;
   window.__letterRevealInitialized = true;
 
-  const candidateHeadings = Array.from(document.querySelectorAll(
-    '#hero h1, .hero-heading, .letter-reveal, [data-letter-reveal], main > section:first-of-type h1, h1, h2, h3'
+  const targetHeadings = Array.from(document.querySelectorAll(
+    '#hero h1, [data-letter-reveal]'
   ));
-
-  const targetPhrases = [
-    'one partner',
-    'when one',
-    'two strength',
-    'is this you',
-    'simple. honest',
-    'simple honest',
-    'six promise',
-    'built around',
-    'next chapter',
-    'next step',
-    'why choose',
-    'industries we',
-    'our unified',
-    'how our team',
-    'work with our',
-    'calculate co-working',
-    'why lease',
-    'co-working workspace',
-    'ready to move',
-    'executed project',
-    'ready to build',
-    'official contact',
-    'send us a direct',
-    'digital branding',
-    'it & business solutions',
-    'need a tailored',
-    'engineering tomorrow',
-    'executive visibility & digital growth',
-    '360 degree it'
-  ];
-
-  const targetHeadings = candidateHeadings.filter(el => {
-    // Keep letter-by-letter animation strictly for explicitly opted-in limited text (e.g. hero display title)
-    return el.hasAttribute('data-letter-reveal') || (el.closest('#hero') && el.tagName === 'H1');
-  });
 
   if (!targetHeadings.length) return;
 
@@ -545,21 +551,14 @@ function initScrollReveal() {
   });
 
   const revealTargets = Array.from(document.querySelectorAll(
-    '[data-observe], .reveal-on-scroll, .reveal-from-left, .reveal-from-right, .reveal-scale, [data-reveal-group]'
+    '.reveal-on-scroll, .reveal-from-left, .reveal-from-right, .reveal-scale, [data-reveal-group]'
   ));
 
   if (!revealTargets.length) return;
 
   function revealElement(target) {
-    if (!target) return;
-    if (target.classList.contains('is-revealed')) return;
-
+    if (!target || target.classList.contains('is-revealed')) return;
     target.classList.add('is-revealed');
-
-    if (target.hasAttribute('data-observe')) {
-      target.classList.add('opacity-100', 'translate-y-0');
-      target.classList.remove('opacity-0', 'translate-y-10');
-    }
 
     // Stagger child cards if container is a reveal group
     if (target.hasAttribute('data-reveal-group')) {
@@ -573,24 +572,6 @@ function initScrollReveal() {
         child.classList.add('is-revealed');
       });
     }
-
-    // Special heading word-by-word blur reveal (engineer-heading)
-    const words = target.querySelectorAll('#engineer-heading span');
-    if (words.length) {
-      words.forEach((w, i) => {
-        w.style.transition = `all 400ms ease ${i * 100}ms`;
-        w.classList.remove('blur-sm', 'opacity-0', 'translate-y-4');
-        w.classList.add('blur-0', 'opacity-100', 'translate-y-0');
-      });
-    }
-
-    // Paragraph inside engineer-section or data-observe
-    const p = target.querySelector('#engineer-section p, [data-observe] p');
-    if (p) {
-      p.style.transition = 'opacity 350ms ease 450ms, transform 350ms ease 450ms';
-      p.classList.remove('opacity-0', 'translate-y-4');
-      p.classList.add('opacity-100', 'translate-y-0');
-    }
   }
 
   function hideElement(target) {
@@ -599,11 +580,6 @@ function initScrollReveal() {
     // Reset offscreen cleanly with transitions disabled to prevent reverse animation glitches
     target.style.transition = 'none';
     target.classList.remove('is-revealed');
-
-    if (target.hasAttribute('data-observe')) {
-      target.classList.remove('opacity-100', 'translate-y-0');
-      target.classList.add('opacity-0', 'translate-y-10');
-    }
 
     if (target.hasAttribute('data-reveal-group')) {
       const childCards = target.querySelectorAll(
@@ -615,26 +591,6 @@ function initScrollReveal() {
         void child.offsetHeight;
         child.style.transition = '';
       });
-    }
-
-    const words = target.querySelectorAll('#engineer-heading span');
-    if (words.length) {
-      words.forEach(w => {
-        w.style.transition = 'none';
-        w.classList.remove('blur-0', 'opacity-100', 'translate-y-0');
-        w.classList.add('blur-sm', 'opacity-0', 'translate-y-4');
-        void w.offsetHeight;
-        w.style.transition = '';
-      });
-    }
-
-    const p = target.querySelector('#engineer-section p, [data-observe] p');
-    if (p) {
-      p.style.transition = 'none';
-      p.classList.remove('opacity-100', 'translate-y-0');
-      p.classList.add('opacity-0', 'translate-y-4');
-      void p.offsetHeight;
-      p.style.transition = '';
     }
 
     void target.offsetHeight;
@@ -922,10 +878,18 @@ function safeCmsUrl(raw, allowRelative = true) {
   if (!raw || typeof raw !== 'string') return '';
   const trimmed = raw.trim();
   if (/^https?:\/\//i.test(trimmed)) return trimmed;
-  if (allowRelative && (trimmed.startsWith('/') || trimmed.startsWith('assets/') || trimmed.startsWith('../assets/'))) {
+  if (allowRelative && ((trimmed.startsWith('/') && !trimmed.startsWith('//')) || trimmed.startsWith('assets/') || trimmed.startsWith('../assets/'))) {
     return trimmed;
   }
   return '';
+}
+
+function resolveCmsAssetUrl(raw) {
+  const clean = safeCmsUrl(raw);
+  if (!clean || /^https?:\/\//i.test(clean)) return clean;
+  const isNestedPage = !!document.querySelector('script[src*="../js/global.js"]');
+  if (clean.startsWith('/')) return isNestedPage ? `..${clean}` : clean.slice(1);
+  return isNestedPage && !clean.startsWith('../') ? `../${clean}` : clean;
 }
 
 async function fetchCmsJson(sourceUrl) {
@@ -1003,11 +967,10 @@ async function initTeamBoard() {
     card.style.transitionDelay = `${(idx % 6) * 80}ms`;
 
     const header = jobEl('div', 'flex items-center gap-4');
-    const photoUrl = safeCmsUrl(m.photo);
+    const photoUrl = resolveCmsAssetUrl(m.photo);
     if (photoUrl) {
       const img = document.createElement('img');
-      const isNestedPage = !!document.querySelector('script[src*="../js/global.js"]');
-      img.src = photoUrl.startsWith('/') && isNestedPage ? `..${photoUrl}` : photoUrl;
+      img.src = photoUrl;
       img.alt = m.name;
       img.loading = 'lazy';
       img.className = 'w-14 h-14 rounded-2xl object-cover border border-slate-700 shrink-0';
@@ -1066,10 +1029,10 @@ async function initProjectsBoard() {
     const card = jobEl('article', 'glass-panel rounded-3xl border border-slate-800 hover:border-cyan-500/40 transition-all overflow-hidden flex flex-col justify-between reveal-on-scroll is-revealed');
     card.style.transitionDelay = `${(idx % 6) * 80}ms`;
 
-    const coverUrl = safeCmsUrl(proj.cover_image);
+    const coverUrl = resolveCmsAssetUrl(proj.cover_image);
     if (coverUrl) {
       const img = document.createElement('img');
-      img.src = coverUrl.startsWith('/') ? coverUrl.slice(1) : coverUrl;
+      img.src = coverUrl;
       img.alt = proj.title;
       img.loading = 'lazy';
       img.className = 'w-full h-44 object-cover border-b border-slate-800';
@@ -1152,10 +1115,10 @@ async function initTestimonialsBoard() {
     quoteWrap.append(jobIcon('fas fa-quote-left text-cyan-400 mr-2'), document.createTextNode(t.quote));
 
     const cap = jobEl('figcaption', 'pt-4 border-t border-slate-800/80 flex items-center gap-3');
-    const photoUrl = safeCmsUrl(t.author_photo);
+    const photoUrl = resolveCmsAssetUrl(t.author_photo);
     if (photoUrl) {
       const img = document.createElement('img');
-      img.src = photoUrl.startsWith('/') ? photoUrl.slice(1) : photoUrl;
+      img.src = photoUrl;
       img.alt = t.author_name;
       img.loading = 'lazy';
       img.className = 'w-10 h-10 rounded-full object-cover border border-slate-700 shrink-0';

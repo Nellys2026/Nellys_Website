@@ -3,7 +3,7 @@
    Light & Dark mode driven entirely by [data-theme] on <html>
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 /* Defensive Sizing: Prevents SVGs from exploding to full screen if JS/Tailwind CDN is delayed */
 svg {
@@ -143,19 +143,28 @@ body {
   position: relative;
 }
 
-/* Prevent background page scrolling when mobile drawer or modal is active */
-body.drawer-open,
-body.modal-open {
+/* Prevent background page scrolling when mobile drawer is active */
+body.drawer-open {
   overflow: hidden !important;
   touch-action: none;
 }
 
 h1, h2, h3, h4, h5, h6 {
+  font-family: 'Familjen Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
   color: var(--text-primary);
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 p, li, label, span, address {
   color: var(--text-secondary);
+}
+p {
+  text-wrap: pretty;
 }
 
 a { color: var(--text-secondary); transition: color 0.2s ease; }
@@ -206,13 +215,46 @@ header .logo-text { color: var(--text-primary) !important; }
 section {
   background-color: var(--bg-page);
   transition: background-color 0.25s ease;
+  position: relative;
+}
+
+/* Alternating tonal rhythm so adjacent sections never blend into one flat slab */
+main > section:not(#hero):nth-of-type(even) {
+  background-color: var(--bg-surface);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(56, 189, 248, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 85% 100%, rgba(99, 102, 241, 0.05) 0%, transparent 70%);
+}
+[data-theme="light"] main > section:not(#hero):nth-of-type(even) {
+  background-color: var(--bg-surface);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(79, 70, 229, 0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 85% 100%, rgba(2, 132, 199, 0.04) 0%, transparent 70%);
+}
+
+main > section:not(#hero):nth-of-type(odd) {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 20% 0%, rgba(99, 102, 241, 0.04) 0%, transparent 65%);
+}
+[data-theme="light"] main > section:not(#hero):nth-of-type(odd) {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 20% 0%, rgba(79, 70, 229, 0.035) 0%, transparent 65%);
 }
 
 .glass-panel, .glass-panel-accent {
   background-color: var(--bg-card) !important;
   border: 1px solid var(--border-color) !important;
-  box-shadow: var(--card-shadow) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+  border-radius: 12px !important;
 }
+[data-theme="light"] .glass-panel,
+[data-theme="light"] .glass-panel-accent {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Crisp architectural card radii across pages (replaces puffy 24px template corners) */
+main .rounded-3xl { border-radius: 12px !important; }
+main .rounded-2xl { border-radius: 10px !important; }
 
 /* Sections that need surface color instead of page color */
 .section-surface {
@@ -425,7 +467,9 @@ footer strong { color: #FFFFFF !important; }
 [data-theme="light"] .bg-gradient-to-r.text-white,
 [data-theme="light"] .bg-cyan-600.text-white,
 [data-theme="light"] .bg-indigo-600.text-white,
-[data-theme="light"] .bg-emerald-600.text-white { color: #FFFFFF !important; }
+[data-theme="light"] .bg-emerald-600.text-white,
+[data-theme="light"] .bg-rose-600.text-white,
+#toast-container span { color: #FFFFFF !important; }
 
 /* High-Contrast Accent Text Colors in Light Mode */
 [data-theme="light"] .text-cyan-400,
@@ -1096,4 +1140,42 @@ footer strong { color: #FFFFFF !important; }
   .back-to-top-btn {
     transition: none;
   }
+}
+
+
+/* ----------------------------------------------------------
+   20. EDITORIAL STRUCTURE & MODERN TYPOGRAPHY SCALE
+   ---------------------------------------------------------- */
+@media (min-width: 641px) {
+  #hero h1.hero-heading {
+    font-size: clamp(2.5rem, 4.4vw, 4.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.032em;
+  }
+  main > section h2 {
+    letter-spacing: -0.028em;
+    line-height: 1.12;
+  }
+}
+
+.section-kicker {
+  display: inline-block;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent) !important;
+}
+
+.editorial-grid {
+  border-top: 1px solid var(--border-color);
+}
+
+.editorial-cell {
+  border-bottom: 1px solid var(--border-color);
+  padding: 1.5rem 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.editorial-cell:hover {
+  border-bottom-color: var(--accent);
 }

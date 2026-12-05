@@ -1,22 +1,5 @@
 [
   {
-    "title": "Senior Full-Stack Software Engineer",
-    "reference": "REQ-ENG-01",
-    "department": "engineering",
-    "employment_type": "Full-Time",
-    "location": "Kowdiar, Thiruvananthapuram (Hybrid)",
-    "experience": "3–6+ Years",
-    "summary": "Architect and deliver custom enterprise web platforms, SaaS portals, ERP modules, and API integrations for clients under Pillar II (Services 12, 13 & 14).",
-    "skills": [
-      "React / Next.js",
-      "Node.js / Python",
-      "PostgreSQL",
-      "REST & GraphQL APIs"
-    ],
-    "status": "Actively Interviewing",
-    "published": true
-  },
-  {
     "title": "Cloud Infrastructure & DevOps Engineer",
     "reference": "REQ-ENG-02",
     "department": "engineering",
@@ -121,23 +104,6 @@
   {
     "title": "Cybersecurity & Managed IT Support Engineer",
     "reference": "REQ-SEC-01",
-    "department": "security",
-    "employment_type": "Full-Time",
-    "location": "Kowdiar, Thiruvananthapuram (On-Site)",
-    "experience": "2–5+ Years",
-    "summary": "Maintain our \"Security by Default\" promise through vulnerability assessments, endpoint hardening, backup verification, and proactive 24/7 client systems support (Services 18 & 20).",
-    "skills": [
-      "VAPT & Network Security",
-      "Zero-Trust & IAM",
-      "Server Monitoring",
-      "Incident Response"
-    ],
-    "status": "Actively Interviewing",
-    "published": true
-  },
-  {
-    "title": "Priji ",
-    "reference": "REQ-SEC-09",
     "department": "security",
     "employment_type": "Full-Time",
     "location": "Kowdiar, Thiruvananthapuram (On-Site)",

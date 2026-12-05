@@ -33,7 +33,7 @@ See [`docs/CONTENT.md`](docs/CONTENT.md) for the setup and staff editing guide.
 - [`docs/DATABASE.md`](docs/DATABASE.md) — PostgreSQL schema & RLS specification
 - [`docs/CHANGELOG.md`](docs/CHANGELOG.md) — Summary of all changes on this branch
 
-## Local Preview
+## Local Preview (Static Only)
 Serve the repository root with any static HTTP server:
 
 ```bash
@@ -41,3 +41,15 @@ python3 -m http.server 8080
 ```
 
 Then open `http://localhost:8080`.
+
+## Local Backend & Admin Dashboard (Node.js 22+, zero `npm install`)
+Run the built-in Node.js + SQLite server to enable live `/admin/`, `/dashboard/` client logins, API tokens, form submissions, and real-time `data/*.json` editing:
+
+```bash
+node server/server.js
+```
+
+- **Website:** `http://127.0.0.1:8000/`
+- **Admin Dashboard:** `http://127.0.0.1:8000/admin/` (shows a one-time setup screen to create your first admin account)
+- **Client Portal:** `http://127.0.0.1:8000/dashboard/`
+

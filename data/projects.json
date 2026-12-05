@@ -12,7 +12,7 @@
     ],
     "cover_image": "assets/slide1.jpg",
     "completed_date": "2026-10-15",
-    "published": true
+    "published": false
   },
   {
     "title": "[Sample] Executive Brand Launch & Lead Funnel",
@@ -27,6 +27,6 @@
     ],
     "cover_image": "assets/slide2.jpg",
     "completed_date": "2026-11-05",
-    "published": true
+    "published": false
   }
 ]
