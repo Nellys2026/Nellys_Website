@@ -27,3 +27,6 @@ test_*.png
 
 # Local Node.js backend database & session secret
 server/data/
+
+# Hostinger PHP backend runtime data (SQLite DB & session secret)
+api/data/

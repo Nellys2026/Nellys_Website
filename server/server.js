@@ -45,7 +45,7 @@ const MIME_TYPES = {
   '.xml': 'application/xml; charset=utf-8'
 };
 
-const BLOCKED_PREFIXES = ['/server/', '/.git/', '/.pages.yml', '/.htaccess', '/_headers', '/_redirects', '/.gitignore'];
+const BLOCKED_PREFIXES = ['/server/', '/api/', '/.git/', '/.pages.yml', '/.htaccess', '/_headers', '/_redirects', '/.gitignore'];
 const CMS_FILES = {
   jobs: path.join(DATA_JSON_DIR, 'jobs.json'),
   projects: path.join(DATA_JSON_DIR, 'projects.json'),
@@ -105,7 +105,7 @@ function parseCookies(req) {
     const k = part.slice(0, idx).trim();
     const v = part.slice(idx + 1).trim();
     if (!k) return;
-    try { out[k] = decodeURIComponent(v); } catch (_) {}
+    try { out[k] = decodeURIComponent(v); } catch (_) { }
   });
   return out;
 }
@@ -155,7 +155,23 @@ function getAuthContext(req) {
 }
 
 function isHttpsRequest(req) {
-  return Boolean(req.socket.encrypted || req.headers['x-forwarded-proto'] === 'https');
+  return Boolean(req.socket.encrypted);
+}
+
+function verifySameOrigin(req) {
+  const secFetch = (req.headers['sec-fetch-site'] || '').toLowerCase();
+  if (secFetch && secFetch !== 'same-origin' && secFetch !== 'none') return false;
+  const origin = req.headers.origin;
+  if (origin) {
+    try {
+      const u = new URL(origin);
+      const host = (req.headers.host || '').toLowerCase();
+      if (host && u.host.toLowerCase() !== host && u.hostname.toLowerCase() !== host) return false;
+    } catch (_) {
+      return false;
+    }
+  }
+  return true;
 }
 
 function createSessionCookie(req, userId) {
@@ -190,6 +206,10 @@ async function handleApi(req, res, parsedUrl) {
   const pathname = parsedUrl.pathname;
   const method = req.method.toUpperCase();
   const ip = req.socket.remoteAddress || '127.0.0.1';
+
+  if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(method) && !verifySameOrigin(req)) {
+    return fail(res, 403, 'FORBIDDEN', 'Cross-origin request blocked.');
+  }
 
   if (pathname === '/api/v1/health' && method === 'GET') {
     return ok(res, { status: 'ok', hasAdmin: hasAnyAdmin() });
@@ -356,8 +376,9 @@ function serveStatic(req, res, parsedUrl) {
   // Legacy /pages/*.html 301 redirects
   const legacyMatch = reqPath.match(/^\/pages\/([a-z-]+)\.html$/i);
   if (legacyMatch) {
+    const key = legacyMatch[1].toLowerCase();
     const map = { leadership: 'team', about: 'about-us' };
-    const slug = map[legacyMatch[1]] || legacyMatch[1];
+    const slug = map[key] || key;
     res.writeHead(301, { Location: `/${slug}/` });
     return res.end();
   }

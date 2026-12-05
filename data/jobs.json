@@ -1,121 +1,56 @@
 [
   {
-    "title": "Cloud Infrastructure & DevOps Engineer",
-    "reference": "REQ-ENG-02",
+    "title": "Web Developer (Websites & Web Applications)",
+    "reference": "REQ-ENG-01",
     "department": "engineering",
     "employment_type": "Full-Time",
-    "location": "Kowdiar, Thiruvananthapuram (Hybrid)",
-    "experience": "3–5+ Years",
-    "summary": "Lead cloud migrations, CI/CD automation, high-availability database clusters, and containerized deployments across AWS, Azure, and GCP (Services 18 & 19).",
+    "location": "Thiruvananthapuram, Kerala (On-site)",
+    "experience": "Freshers & Early-Career",
+    "summary": "Design, develop, and deliver responsive business websites, landing pages, e-commerce sites, dashboards, portals, and admin panels. Salary: ₹20,000–₹30,000/month.",
     "skills": [
-      "AWS / GCP",
-      "Docker & Kubernetes",
-      "Terraform / CI-CD",
-      "Linux & Observability"
+      "HTML, CSS & JavaScript",
+      "React / Next.js / Vue",
+      "Node.js / PHP / Python",
+      "MySQL / PostgreSQL / Git"
     ],
-    "status": "Actively Interviewing",
+    "status": "Accepting Applications",
+    "date_posted": "2026-12-05",
     "published": true
   },
   {
-    "title": "Mobile Application Developer (Flutter / React Native)",
-    "reference": "REQ-ENG-03",
-    "department": "engineering",
-    "employment_type": "Full-Time",
-    "location": "Kowdiar, Thiruvananthapuram",
-    "experience": "2–4+ Years",
-    "summary": "Build smooth, high-performance iOS and Android applications from concept and UI polish through App Store / Play Store deployment (Service 13).",
-    "skills": [
-      "Flutter / Dart",
-      "React Native",
-      "iOS & Android Release",
-      "Push & Offline Sync"
-    ],
-    "status": "Actively Interviewing",
-    "published": true
-  },
-  {
-    "title": "Senior Brand Identity & UI/UX Designer",
+    "title": "Videographer cum Video Editor",
     "reference": "REQ-BRD-01",
     "department": "branding",
     "employment_type": "Full-Time",
-    "location": "Kowdiar, Thiruvananthapuram (On-Site)",
-    "experience": "2–5+ Years",
-    "summary": "Craft distinctive brand identities, visual style guides, executive presentation decks, and high-converting web/mobile design systems (Services 01 & 07).",
+    "location": "Thiruvananthapuram, Kerala (On-site)",
+    "experience": "0–3 Years (Showreel Preferred)",
+    "summary": "Handle video production from concept to final delivery—planning shoots, operating cameras/lighting/audio, and editing reels, campaigns, interviews, and corporate videos. Salary: ₹20,000–₹30,000/month.",
     "skills": [
-      "Figma & Design Systems",
-      "Adobe Creative Suite",
-      "Brand Guidelines",
-      "Web & Mobile UI"
+      "Premiere Pro / DaVinci Resolve",
+      "Camera, Lighting & Audio",
+      "After Effects / Motion Graphics",
+      "Reels & Color Grading"
     ],
-    "status": "Actively Interviewing",
+    "status": "Accepting Applications",
+    "date_posted": "2026-12-05",
     "published": true
   },
   {
-    "title": "Podcast, Audio & Video Production Specialist",
-    "reference": "REQ-BRD-02",
-    "department": "branding",
-    "employment_type": "Full-Time",
-    "location": "Kowdiar Studio, Thiruvananthapuram",
-    "experience": "2–4+ Years",
-    "summary": "Direct multi-camera podcast sessions, corporate brand films, sound mixing, colour grading, and short-form social video clips for executives (Services 06 & 07).",
-    "skills": [
-      "Premiere Pro / DaVinci",
-      "Multi-Cam & Studio Lighting",
-      "Audio Mastering",
-      "Motion Graphics"
-    ],
-    "status": "Actively Interviewing",
-    "published": true
-  },
-  {
-    "title": "Executive Personal Branding & Content Strategist",
+    "title": "Content Creator & Social Media Manager",
     "reference": "REQ-GRW-01",
     "department": "growth",
     "employment_type": "Full-Time",
-    "location": "Kowdiar, Thiruvananthapuram (Hybrid)",
-    "experience": "2–5+ Years",
-    "summary": "Shape thought-leadership narratives, LinkedIn executive positioning, PR articles, and high-authority copywriting for founders and business leaders (Services 04, 05, 06 & 08).",
+    "location": "Thiruvananthapuram, Kerala (On-site)",
+    "experience": "1–3 Years (Portfolio Preferred)",
+    "summary": "Plan, create, and publish engaging content across Instagram, Facebook, LinkedIn, and YouTube—scripting reels, writing copy, managing calendars, and tracking growth metrics. Salary: ₹20,000–₹30,000/month.",
     "skills": [
-      "Executive Ghostwriting",
-      "LinkedIn & PR Strategy",
-      "Editorial Calendars",
-      "ORM"
+      "Content Strategy & Scripting",
+      "Instagram / LinkedIn / YouTube",
+      "Copywriting & Branding",
+      "Canva / CapCut & Analytics"
     ],
-    "status": "Actively Interviewing",
-    "published": true
-  },
-  {
-    "title": "SEO & Performance Marketing Specialist",
-    "reference": "REQ-GRW-02",
-    "department": "growth",
-    "employment_type": "Full-Time",
-    "location": "Kowdiar, Thiruvananthapuram (Hybrid)",
-    "experience": "3–5+ Years",
-    "summary": "Drive technical SEO, local & global search rankings, Google/Meta/LinkedIn paid acquisition funnels, and ROI analytics (Services 02, 03 & 09).",
-    "skills": [
-      "Technical & On-Page SEO",
-      "Google & Meta Ads",
-      "GA4 & Conversion Funnels",
-      "B2B Lead Gen"
-    ],
-    "status": "Actively Interviewing",
-    "published": true
-  },
-  {
-    "title": "Cybersecurity & Managed IT Support Engineer",
-    "reference": "REQ-SEC-01",
-    "department": "security",
-    "employment_type": "Full-Time",
-    "location": "Kowdiar, Thiruvananthapuram (On-Site)",
-    "experience": "2–5+ Years",
-    "summary": "Maintain our \"Security by Default\" promise through vulnerability assessments, endpoint hardening, backup verification, and proactive 24/7 client systems support (Services 18 & 20).",
-    "skills": [
-      "VAPT & Network Security",
-      "Zero-Trust & IAM",
-      "Server Monitoring",
-      "Incident Response"
-    ],
-    "status": "Actively Interviewing",
+    "status": "Accepting Applications",
+    "date_posted": "2026-12-05",
     "published": true
   }
 ]

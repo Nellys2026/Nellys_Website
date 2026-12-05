@@ -31,6 +31,7 @@ const SESSION_SECRET = getSessionSecret();
 const db = new DatabaseSync(DB_PATH);
 
 db.exec(`
+  PRAGMA busy_timeout = 5000;
   PRAGMA journal_mode = WAL;
   PRAGMA foreign_keys = ON;
 

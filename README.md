@@ -9,7 +9,7 @@ Static multi-page corporate website for **Nellys Tech Pvt. Ltd.** (Kowdiar, Thir
 - `/team/` (`team/index.html`) — Unified divisions and leadership/team members
 - `/careers/` (`careers/index.html`) — Dynamic open roles board, department filters, and application modal
 - `/contact/` (`contact/index.html`) — Contact details & inquiry form
-- `/dashboard/` (`dashboard/index.html`) — Demo Client Portal (`isDemoMode: true`)
+- `/admin/` (`admin/index.html`) — Website Manager (internal admin console)
 - `/privacy/` (`privacy/index.html`) — Privacy Policy
 - `/terms/` (`terms/index.html`) — Terms of Service
 
@@ -29,7 +29,7 @@ See [`docs/CONTENT.md`](docs/CONTENT.md) for the setup and staff editing guide.
 - [`docs/DESIGN.md`](docs/DESIGN.md) — Color tokens, typography, and component rules
 - [`docs/CONTENT.md`](docs/CONTENT.md) — Pages CMS setup and staff editing guide
 - [`docs/PRD.md`](docs/PRD.md) — Client Portal product requirements
-- [`docs/API.md`](docs/API.md) — `v1` API contract and `js/api.js` adapter
+- [`docs/API.md`](docs/API.md) — Planned `v1` API contract (future Client Portal reference)
 - [`docs/DATABASE.md`](docs/DATABASE.md) — PostgreSQL schema & RLS specification
 - [`docs/CHANGELOG.md`](docs/CHANGELOG.md) — Summary of all changes on this branch
 
@@ -43,7 +43,7 @@ python3 -m http.server 8080
 Then open `http://localhost:8080`.
 
 ## Local Backend & Admin Dashboard (Node.js 22+, zero `npm install`)
-Run the built-in Node.js + SQLite server to enable live `/admin/`, `/dashboard/` client logins, API tokens, form submissions, and real-time `data/*.json` editing:
+Run the built-in Node.js + SQLite server to enable live `/admin/`, form submissions, and real-time `data/*.json` editing:
 
 ```bash
 node server/server.js
@@ -51,5 +51,7 @@ node server/server.js
 
 - **Website:** `http://127.0.0.1:8000/`
 - **Admin Dashboard:** `http://127.0.0.1:8000/admin/` (shows a one-time setup screen to create your first admin account)
-- **Client Portal:** `http://127.0.0.1:8000/dashboard/`
+
+## Live Hosting on Hostinger (PHP + SQLite, zero MySQL config)
+When uploaded to Hostinger (`public_html/`), [`.htaccess`](.htaccess) automatically routes `/api/v1/*` requests to [`api/index.php`](api/index.php) (using PHP's built-in SQLite PDO), so `/admin/` and form submissions work live without MySQL credentials or Node.js.
 

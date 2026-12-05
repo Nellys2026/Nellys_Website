@@ -1,4 +1,5 @@
 # Apache / LiteSpeed rules for Hostinger shared hosting
+Options -Indexes
 ErrorDocument 404 /404.html
 
 # Security headers
@@ -16,9 +17,20 @@ ErrorDocument 404 /404.html
   </IfModule>
 </FilesMatch>
 
-# Legacy /pages/*.html 301 redirects
+# Rewrite rules: block internal files, route /api/v1/* to PHP, and redirect legacy /pages/*.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Block direct access to server/, api/data/, api/index.php, docs/, .git/, and config/doc files
+  RewriteRule ^(server|api/data|docs|\.git)(/|$) - [R=404,L]
+  RewriteRule ^api/index\.php$ - [R=404,L]
+  RewriteRule ^(\.pages\.yml|\.htaccess|\.gitignore|_headers|_redirects|AGENTS\.md|README\.md)$ - [R=404,L]
+  RewriteRule \.tmp$ - [R=404,L]
+
+  # Route /api/v1/* requests to the zero-config PHP + SQLite backend
+  RewriteRule ^api/v1/ api/index.php [L,QSA]
+
+  # Legacy /pages/*.html 301 redirects
   RewriteRule ^pages/about\.html$ /about-us/ [R=301,L]
   RewriteRule ^pages/services\.html$ /services/ [R=301,L]
   RewriteRule ^pages/leadership\.html$ /team/ [R=301,L]
